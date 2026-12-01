@@ -1,7 +1,9 @@
 // Shared helpers for every pixel-art canvas, and the one animation loop that drives them.
 window.Pixel = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // Design tokens never change at runtime, so read each one once.
+  const tokens = new Map();
+  const css = (n) => { if (!tokens.has(n)) tokens.set(n, getComputedStyle(document.documentElement).getPropertyValue(n).trim()); return tokens.get(n); };
   const canvases = [];
   function grid(cv, cols, rows) {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -25,9 +27,14 @@ window.Pixel = (() => {
   // Art files register during their own deferred run; start once they all have.
   document.addEventListener('DOMContentLoaded', () => {
     const paint = (s, t) => { s.g.ctx.clearRect(0, 0, s.cv.width, s.cv.height); s.draw(s.g, t); };
-    const fit = () => canvases.forEach((s) => { s.g = s.setup(); paint(s, reduce ? 6000 : 1800); });
-    fit(); addEventListener('resize', fit);
-    document.fonts?.ready.then(fit);
+    // Skip canvases whose box did not change, so mobile URL-bar resizes don't rebuild everything mid-scroll.
+    const fit = (force) => canvases.forEach((s) => {
+      const key = s.cv.clientWidth + 'x' + s.cv.clientHeight;
+      if (force !== true && s.key === key) return;
+      s.key = key; s.g = s.setup(); paint(s, reduce ? 6000 : 1800);
+    });
+    fit(true); addEventListener('resize', fit);
+    document.fonts?.ready.then(() => fit(true));
     if (reduce) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => { canvases.find((s) => s.cv === e.target).on = e.isIntersecting; }));
     canvases.forEach((s) => io.observe(s.cv));

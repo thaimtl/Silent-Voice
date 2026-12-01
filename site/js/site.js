@@ -1,6 +1,5 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
   // Waitlist. Set data-endpoint on <body> to a form service URL (Formspree, Loops) to store signups.
   // ponytail: without an endpoint the form falls back to a prefilled email, so no signup is silently lost.
@@ -15,6 +14,7 @@
       const data = new FormData(form);
       if (!endpoint) {
         const body = `Please add me to the Silent Voice early access list.\n\nEmail: ${data.get('email')}\nI am: ${data.get('who') || 'not specified'}`;
+        say(`Opening your email app. If nothing opens, email ${contact}.`, true);
         location.href = `mailto:${contact}?subject=${encodeURIComponent('Silent Voice early access')}&body=${encodeURIComponent(body)}`;
         return;
       }
@@ -45,7 +45,9 @@
   // Statement: words fill from grey to black as it scrolls through the viewport.
   const st = document.querySelector('[data-scrub]');
   if (st) {
-    st.innerHTML = st.textContent.trim().split(/\s+/).map((w) => `<span class="sw">${w}</span>`).join(' ');
+    const text = st.textContent.trim().split(/\s+/);
+    st.textContent = '';
+    text.forEach((w, i) => { const sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = w; st.append(sp, i < text.length - 1 ? ' ' : ''); });
     const words = [...st.querySelectorAll('.sw')];
     const update = () => {
       const r = st.getBoundingClientRect();

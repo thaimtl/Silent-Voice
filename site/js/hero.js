@@ -270,7 +270,6 @@
   buildCaption();
   const refit = () => { resize(); if (reduce) still(); };
   addEventListener('resize', refit);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', refit);
   function still() {
     const el = cur.keys.find((k) => k.v === VIS.O).t;
     drawLips(el); drawWave(el + 500);
