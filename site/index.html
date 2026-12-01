@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Voice: speak again, in your own voice</title>
+<meta name="description" content="Silent Voice reads your lips through your phone's camera and speaks for you in your own cloned voice, live, in person and on calls. Built for people who lost their voice box.">
+<meta property="og:title" content="Silent Voice">
+<meta property="og:description" content="Mouth the words. Be heard in your own voice.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-endpoint="" data-contact="hello@silentvoice.ai">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Silent Voice home">
+      <svg class="mark" viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Silent Voice</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#vision">Vision</a>
+      <a href="#realtime">Real time</a>
+      <a href="#product">Product</a>
+      <a href="#proof">Proof of concept</a>
+    </nav>
+    <a class="btn dark" href="#join">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <a class="label hero-label" href="#vision">Silent speech for everyone</a>
+      <h1>Mouth the words.<br>Hear your voice, live.</h1>
+      <p class="lede">Silent Voice reads your lips through your phone's camera and speaks for you in your own voice, in real time.</p>
+    </div>
+    <div class="hero-cta">
+      <form class="signup" action="#" data-waitlist>
+        <label class="vh" for="email-hero">Email address</label>
+        <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn dark" type="submit">Get early access</button>
+      </form>
+      <p class="fine" data-status></p>
+      <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0 <span class="arrow" aria-hidden="true">&darr;</span></a>
+    </div>
+
+    <figure class="phone" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
+      <div class="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="sb" aria-hidden="true">
+          <span class="sb-time">9:41</span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c.4 0 .8.2 1.1.4L8 11.4 6.9 10.1c.3-.2.7-.4 1.1-.4Z"/></svg>
+            <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".4"/></svg>
+          </span>
+        </div>
+        <div class="call-head">
+          <span class="call-avatar">M</span>
+          <p class="call-name">Mom</p>
+          <p class="call-time">Silent Voice call, 02:14</p>
+        </div>
+        <div class="cam">
+          <canvas id="lips" aria-hidden="true"></canvas>
+          <span class="cam-tag">You, mouthing</span>
+        </div>
+        <p class="caption" id="caption" aria-hidden="true"></p>
+        <div class="voice">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <span>Speaking in your voice</span>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <span class="ctl on"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5.5a6.5 6.5 0 0 0 5.75 6.45V21h1.5v-2.55A6.5 6.5 0 0 0 18.5 12H17Z"/><path d="M4 3l16 18" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <span class="ctl"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span>
+          <span class="ctl"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="700" font-family="-apple-system, system-ui, sans-serif" fill="#fff">CC</text></svg></span>
+          <span class="ctl end"><svg viewBox="0 0 24 24"><path d="M12 9c-2.7 0-5.3.6-7.6 1.8-.6.3-.9.9-.9 1.5v2.4c0 .7.6 1.2 1.3 1.1l3.2-.6c.6-.1 1-.6 1-1.2v-1.6a12 12 0 0 1 6 0V14c0 .6.4 1.1 1 1.2l3.2.6c.7.1 1.3-.4 1.3-1.1v-2.4c0-.6-.3-1.2-.9-1.5A16.6 16.6 0 0 0 12 9Z"/></svg></span>
+        </div>
+        <div class="home-ind" aria-hidden="true"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section statement-sec" aria-label="The problem">
+  <div class="wrap">
+    <h2 class="statement" data-scrub>A laryngectomy removes the voice box. Patients wake up with no voice at all. Their lips still move, and the words are all still there. Only the sound is gone.</h2>
+    <div class="compare">
+      <article class="card">
+        <h3>Today, an electrolarynx</h3>
+        <p>A buzzer pressed against the neck. It sounds robotic, ties up a hand, and is hard to follow on the phone.</p>
+      </article>
+      <article class="card hl">
+        <h3>With Silent Voice</h3>
+        <p>Your own voice, hands free. Mouth the words and people hear you as you speak, across the table or across a call.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="vision" aria-labelledby="vision-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Where this goes</p>
+      <h2 id="vision-h">Laryngectomy first. Then silent speech on every camera.</h2>
+      <p>The same engine that gives a patient their voice back works for anyone who can't, or shouldn't, make a sound. Every patient we serve makes it more accurate for everyone after.</p>
+    </header>
+    <figure class="scene-wrap">
+      <canvas class="scene" aria-hidden="true"></canvas>
+      <figcaption>No sound needed. The camera reads the words.</figcaption>
+    </figure>
+    <div class="vision">
+      <ol class="stages">
+        <li class="on">
+          <span class="stage-k">Now</span>
+          <div><h3>People who lost their voice box</h3><p>Laryngectomy patients, who go weeks after surgery with no voice at all and need help for life. A monthly subscription sold straight to them.</p></div>
+        </li>
+        <li>
+          <span class="stage-k">Next</span>
+          <div><h3>Everyone who can't make a sound</h3><p>People with a tracheostomy, ALS, head and neck cancer or doctor's orders to rest their voice. Same app, same engine, a much larger group of patients.</p></div>
+        </li>
+        <li>
+          <span class="stage-k">Then</span>
+          <div><h3>Silent speech for everyone</h3><p>Dictate and take calls without a sound, in an open office, on a train or late at night. Big tech is building new hardware for this. We license an engine that runs on the cameras already in phones, laptops and glasses.</p></div>
+        </li>
+      </ol>
+    </div>
+    <p class="moat"><b>The moat is the lip reader.</b> Voice cloning is solved and getting cheaper. Reading silent speech accurately and in real time is not, and every consented session makes our model better.</p>
+  </div>
+</section>
+
+<section class="section" id="realtime" aria-labelledby="rt-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Real time</p>
+      <h2 id="rt-h">Your voice starts before your sentence ends.</h2>
+      <p>Silent Voice reads your lips ten times a second and speaks each word as soon as it's sure of it. No typing, no waiting for the end of the sentence, so a conversation keeps its rhythm.</p>
+    </header>
+    <figure class="tracks" aria-label="Timeline of one sentence. With Silent Voice, each word is spoken right after it is mouthed. Typing to speak only plays the sentence after it is fully typed.">
+      <div class="lane"><span class="lane-k">Your lips</span><canvas data-lane="lips"></canvas></div>
+      <div class="lane"><span class="lane-k">Words read</span><canvas data-lane="words"></canvas></div>
+      <div class="lane"><span class="lane-k">Silent Voice</span><canvas data-lane="voice"></canvas></div>
+      <div class="lane dimmed"><span class="lane-k">Typing to speak</span><canvas data-lane="typed"></canvas></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="product" aria-labelledby="product-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Product</p>
+      <h2 id="product-h">Built for everyday conversations.</h2>
+    </header>
+    <div class="features">
+      <article>
+        <div class="mini" aria-hidden="true">
+          <canvas class="mini-wave"></canvas>
+          <span class="mini-k">Voice sample 3 of 10</span>
+        </div>
+        <h3>Sounds like you</h3><p>Record your voice before surgery, or clone it from old voicemails and videos.</p>
+      </article>
+      <article>
+        <div class="mini chat" aria-hidden="true">
+          <p class="them"><span>Mom</span>Are you coming on Friday?</p>
+          <p class="you"><span>You, in your voice</span>Yes, I'll be there by six.</p>
+        </div>
+        <h3>Works on any call</h3><p>Phone and video calls hear your voice directly, and the other side is captioned on your screen.</p>
+      </article>
+      <article>
+        <div class="mini" aria-hidden="true">
+          <p class="mini-big">Session 8</p>
+          <div class="sessions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          <span class="mini-k">Tuned to your lips</span>
+        </div>
+        <h3>Learns how you speak</h3><p>The lip reader tunes itself to your face. Every session you choose to share makes it more accurate.</p>
+      </article>
+      <article>
+        <div class="mini ask" aria-hidden="true">
+          <p>I'd like the <em>salmon</em></p>
+          <span class="chip">Please repeat</span>
+        </div>
+        <h3>Asks instead of guessing</h3><p>When a word is unclear, it asks you to repeat it. It never puts words in your mouth.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Why now</p>
+      <h2 id="why-h">The need is proven. Everyone else is betting on new hardware.</h2>
+      <p>Big companies are racing to read silent speech with glasses and custom devices. We only need the camera already in your pocket.</p>
+    </header>
+    <div class="evidence">
+      <article>
+        <strong>70%</strong>
+        <p>of laryngectomy patients preferred a simple phrase app to writing, even though it got only 43% right on the first try.</p>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/" target="_blank" rel="noopener">Vanderbilt study, 2026</a>
+      </article>
+      <article>
+        <strong>$2.5B</strong>
+        <p>paid by Coloplast for Atos Medical, which serves most of the laryngectomy market. These patients need care for life.</p>
+        <a href="https://www.medtechdive.com/news/coloplast-atos-medical-acquisition/609796/" target="_blank" rel="noopener">MedTech Dive, 2021</a>
+      </article>
+      <article>
+        <strong>$1.6B+</strong>
+        <p>reportedly paid by Apple for Q.ai, a silent-speech startup that has not shipped a product yet.</p>
+        <a href="https://techcrunch.com/2026/01/29/apple-buys-israeli-startup-q-ai-as-the-ai-race-heats-up/" target="_blank" rel="noopener">TechCrunch, 2026</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="poc" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Proof of concept</p>
+      <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
+      <p>We fine-tuned a lip reader and cloned a teammate's voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
+    </header>
+    <div class="stats" role="list">
+      <div role="listitem"><strong>2nd overall</strong><span>of 650+ projects at Cal Hacks 13.0</span></div>
+      <div role="listitem"><strong>2 features</strong><span>CTV News and McGill Reporter</span></div>
+    </div>
+    <div class="poc-grid">
+      <div class="deck" role="region" aria-roledescription="carousel" aria-label="Photos from the prototype" tabindex="0">
+        <div class="deck-cards">
+          <figure class="card-photo fit" aria-roledescription="slide" aria-label="1 of 3">
+            <img src="img/dashboard-reading.webp" alt="The prototype mid call: the other person asks what you would order at a coffee shop, and the mouthed reply, I'd love a coffee, appears word by word" width="1920" height="1080">
+            <figcaption>Mid call. The silent reply locks in word by word.</figcaption>
+          </figure>
+          <figure class="card-photo" aria-roledescription="slide" aria-label="2 of 3">
+            <img src="img/team-calhacks.webp" alt="The four Silent Voice founders at Cal Hacks 13.0" width="568" height="740" loading="lazy" style="object-position: 50% 12%">
+            <figcaption>The four of us at Cal Hacks 13.0.</figcaption>
+          </figure>
+          <figure class="card-photo" aria-roledescription="slide" aria-label="3 of 3">
+            <img src="img/rig-at-table.webp" alt="The hackathon rig at the Cal Hacks table: a laptop, a webcam and sensor pads" width="900" height="1200" loading="lazy" style="object-position: 50% 40%">
+            <figcaption>The hackathon rig. The app replaces all of it with a phone camera.</figcaption>
+          </figure>
+        </div>
+        <div class="deck-nav">
+          <button class="deck-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <span class="deck-count">1 of 3</span>
+          <button class="deck-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <p class="deck-cap" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="poc-side">
+        <a class="btn light" href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Read the write-up on Devpost <span aria-hidden="true">&nearr;</span></a>
+        <ul class="rows">
+          <li><a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener"><span class="r-k">Open source</span><span class="r-t">The full prototype on GitHub</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a href="https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/" target="_blank" rel="noopener"><span class="r-k">CTV News</span><span class="r-t">McGill students' project aims to give cancer patients their voice back</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a href="https://reporter.mcgill.ca/silent_voice_cal_hacks/" target="_blank" rel="noopener"><span class="r-k">McGill Reporter</span><span class="r-t">Silent Voice at Cal Hacks 13.0</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+        <div class="built">
+          <p>Built by four McGill students who made it their company.</p>
+          <ul><li>Thai Tran</li><li>Austin Wang</li><li>Evan Liu</li><li>Frank Guo</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="next" aria-labelledby="next-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">What we're building now</p>
+      <h2 id="next-h">From a weekend prototype to an app anyone can use.</h2>
+      <p>The prototype used an off-the-shelf lip reader. Now we're building our own model, trained on consented data, and proving its accuracy with patients before anyone relies on it.</p>
+    </header>
+    <div class="then-now">
+      <article class="card">
+        <h3 class="muted">Hackathon prototype</h3>
+        <ul>
+          <li>Laptop, webcam and sensor pads on the face</li>
+          <li>An off-the-shelf lip reader, tuned to one speaker</li>
+          <li>Built for a two-minute demo call</li>
+        </ul>
+      </article>
+      <article class="card hl">
+        <h3>Silent Voice app</h3>
+        <ul>
+          <li>A phone app, camera only, nothing on your face</li>
+          <li>Our own lip-reading model, built for silent speech</li>
+          <li>Made for everyday life, in person and on calls</li>
+        </ul>
+      </article>
+    </div>
+    <div class="status">
+      <h3 class="pipe-title">Where we are today</h3>
+      <ol class="status-list">
+        <li class="now"><span class="st-k">In progress</span><div><h4>Training our own lip reader</h4><p>Built for silent speech and trained on recordings from consenting speakers, so we own the data it learns from.</p></div></li>
+        <li><span class="st-k">Up next</span><div><h4>Clinical pilots</h4><p>Testing with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations and improve it.</p></div></li>
+        <li><span class="st-k">After that</span><div><h4>Early access</h4><p>The app opens to patients on the waitlist first, with silent dictation on the same engine after.</p></div></li>
+      </ol>
+    </div>
+    <div class="pipe-wrap">
+      <h3 class="pipe-title">Under the hood</h3>
+      <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
+        <li><span class="node" aria-hidden="true"></span><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Lip reader</h4><p>Our model, tuned to you, turns lip movement into words every 100 ms.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Context check</h4><p>A language model uses the conversation to fix look-alike words like pat, bat and mat. It never adds ideas.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
+      </ol>
+      <p class="loop"><span class="loop-ico" aria-hidden="true"></span>Every session you choose to share trains your model, so it keeps getting better.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="join" aria-labelledby="join-h">
+  <div class="wrap cta-in">
+    <canvas class="cta-wave" aria-hidden="true"></canvas>
+    <h2 id="join-h">Lost your voice, or love someone who has?</h2>
+    <p>Join the early access list. We'll reach out as soon as the app is ready to try.</p>
+    <form class="signup stacked" action="#" data-waitlist>
+      <fieldset class="who">
+        <legend class="vh">I'm signing up as</legend>
+        <label><input type="radio" name="who" value="patient" checked><span>I lost my voice</span></label>
+        <label><input type="radio" name="who" value="family"><span>Family or caregiver</span></label>
+        <label><input type="radio" name="who" value="clinician"><span>Clinician</span></label>
+        <label><input type="radio" name="who" value="dictation"><span>I want silent dictation</span></label>
+      </fieldset>
+      <div class="signup-row">
+      <label class="vh" for="email-cta">Email address</label>
+      <input id="email-cta" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn dark" type="submit">Get early access</button>
+      </div>
+    </form>
+    <p class="fine" data-status>We'll only email you about Silent Voice.</p>
+    <div class="cta-actions">
+      <a class="btn ghost" href="mailto:hello@silentvoice.ai?subject=Investor%20intro">Investor? Get in touch</a>
+      <a class="btn ghost" href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">See the prototype code</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top" aria-label="Silent Voice home">
+      <svg class="mark" viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Silent Voice</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Write-up</a>
+      <a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@silentvoice.ai">Contact</a>
+    </nav>
+    <p>&copy; 2026 Silent Voice</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 10 10">
+    <rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="2" height="1" fill="currentColor"/><rect x="6" y="2" width="2" height="1" fill="currentColor"/><rect x="4" y="3" width="2" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="1" fill="currentColor"/>
+    <rect x="1" y="5" width="8" height="1" fill="currentColor" opacity=".35"/>
+    <rect x="1" y="6" width="1" height="1" fill="currentColor"/><rect x="8" y="6" width="1" height="1" fill="currentColor"/><rect x="2" y="7" width="6" height="1" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<script src="js/hero.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
