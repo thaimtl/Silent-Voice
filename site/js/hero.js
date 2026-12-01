@@ -30,11 +30,10 @@
   const VOWEL = /[HAEOU]/;
 
   const PHRASES = [
-    ["I'd love a coffee", 'AET LHF H TOFE'],
-    ['Can you hear me okay', 'TAT EU HEH ME OUTE'],
-    ['Tell her happy birthday', 'TEL HU HAME MULTE'],
-    ["I'll call you right back", 'AEL TOL EU UAET MAT'],
-    ['Thank you so much', 'LAT EU TOU MHT'],
+    ['Mom, can you hear me?', 'MOM TAT EU HEH ME'],
+    ["It's really me.", 'ET UELE ME'],
+    ['I love you so much.', 'AE LHF EU TOU MHT'],
+    ["I'm okay, I promise.", 'AEM OUTE AE MUAMET'],
   ];
 
   const COLS = 65, WROWS = 11, SLICE = 40, VOICE_DELAY = 320;

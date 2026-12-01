@@ -130,7 +130,7 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
 .voice span { font-size: 12px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; order: -1; }
 #wave { flex: 1; min-width: 0; height: 30px; }
 .controls { display: flex; justify-content: space-between; margin: 14px 4px 0; }
-.ctl { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.ctl { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #fff; }
 .ctl svg { width: 22px; height: 22px; fill: #fff; }
 .ctl.end { background: #ff3b30; }
 .ctl.on { background: #fff; color: #111; }
