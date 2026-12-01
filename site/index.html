@@ -141,7 +141,7 @@
     <header class="sec-head">
       <p class="label">Real time</p>
       <h2 id="rt-h">Your voice starts before your sentence ends.</h2>
-      <p>Silent Voice reads your lips ten times a second and speaks each word as soon as it's sure of it. No typing, no waiting for the end of the sentence, so a conversation keeps its rhythm.</p>
+      <p>A vision model reads your lips ten times a second while a language model follows the conversation, and each word is spoken the moment the system is sure of it. No typing, no waiting for the end of the sentence, so a conversation keeps its rhythm.</p>
     </header>
     <figure class="tracks" aria-label="Timeline of one sentence. With Silent Voice, each word is spoken right after it is mouthed. Typing to speak only plays the sentence after it is fully typed.">
       <div class="lane"><span class="lane-k">Your lips</span><canvas data-lane="lips"></canvas></div>
@@ -221,7 +221,7 @@
     </div>
     <div class="bet">
       <span class="ev-k">Our bet</span>
-      <p><b>The model, not the hardware.</b> Our ML team is pushing lip reading past the frontier, so silent speech runs accurately and in real time on cameras people already own. Starting with people who have no fallback holds us to the highest bar, and every consented session raises it.</p>
+      <p><b>The model, not the hardware.</b> We pair our own lip-reading vision model with a language model that understands the conversation, and our ML team is pushing that pairing past the frontier, so silent speech runs accurately and in real time on cameras people already own. Starting with people who have no fallback holds us to the highest bar, and every consented session raises it.</p>
     </div>
   </div>
 </section>
@@ -231,47 +231,19 @@
     <header class="sec-head">
       <p class="label">Proof of concept</p>
       <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
-      <p>We fine-tuned a lip reader and cloned a teammate's voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
+      <p>Four McGill students fine-tuned a lip reader and cloned a teammate's voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
     </header>
     <div class="stats" role="list">
       <div role="listitem"><strong>2nd overall</strong><span>of 650+ projects at Cal Hacks 13.0</span></div>
       <div role="listitem"><strong>2 features</strong><span>CTV News and McGill Reporter</span></div>
     </div>
-    <div class="poc-grid">
-      <div class="deck" role="region" aria-roledescription="carousel" aria-label="Photos from the prototype" tabindex="0">
-        <div class="deck-cards">
-          <figure class="card-photo fit" aria-roledescription="slide" aria-label="1 of 3">
-            <img src="img/dashboard-reading.webp" alt="The prototype mid call: the other person asks what you would order at a coffee shop, and the mouthed reply, I'd love a coffee, appears word by word" width="1920" height="1080">
-            <figcaption>Mid call. The silent reply locks in word by word.</figcaption>
-          </figure>
-          <figure class="card-photo" aria-roledescription="slide" aria-label="2 of 3">
-            <img src="img/team-calhacks.webp" alt="The four Silent Voice founders at Cal Hacks 13.0" width="568" height="740" loading="lazy" style="object-position: 50% 12%">
-            <figcaption>The four of us at Cal Hacks 13.0.</figcaption>
-          </figure>
-          <figure class="card-photo" aria-roledescription="slide" aria-label="3 of 3">
-            <img src="img/rig-at-table.webp" alt="The hackathon rig at the Cal Hacks table: a laptop, a webcam and sensor pads" width="900" height="1200" loading="lazy" style="object-position: 50% 40%">
-            <figcaption>The hackathon rig. The app replaces all of it with a phone camera.</figcaption>
-          </figure>
-        </div>
-        <div class="deck-nav">
-          <button class="deck-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-          <span class="deck-count">1 of 3</span>
-          <button class="deck-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-          <p class="deck-cap" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="poc-side">
-        <a class="btn light" href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Read the write-up on Devpost <span aria-hidden="true">&nearr;</span></a>
-        <ul class="rows">
-          <li><a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener"><span class="r-k">Open source</span><span class="r-t">The full prototype on GitHub</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li><a href="https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/" target="_blank" rel="noopener"><span class="r-k">CTV News</span><span class="r-t">McGill students' project aims to give cancer patients their voice back</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li><a href="https://reporter.mcgill.ca/silent_voice_cal_hacks/" target="_blank" rel="noopener"><span class="r-k">McGill Reporter</span><span class="r-t">Silent Voice at Cal Hacks 13.0</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-        </ul>
-        <div class="built">
-          <p>Built by four McGill students who made it their company.</p>
-          <ul><li>Thai Tran</li><li>Austin Wang</li><li>Evan Liu</li><li>Frank Guo</li></ul>
-        </div>
-      </div>
+    <div class="poc-links">
+      <a class="btn light" href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Read the write-up on Devpost <span aria-hidden="true">&nearr;</span></a>
+      <ul class="rows">
+        <li><a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener"><span class="r-k">Open source</span><span class="r-t">The full prototype on GitHub</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/" target="_blank" rel="noopener"><span class="r-k">CTV News</span><span class="r-t">McGill students' project aims to give cancer patients their voice back</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://reporter.mcgill.ca/silent_voice_cal_hacks/" target="_blank" rel="noopener"><span class="r-k">McGill Reporter</span><span class="r-t">Silent Voice at Cal Hacks 13.0</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -313,8 +285,8 @@
       <h3 class="pipe-title">Under the hood</h3>
       <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
         <li><span class="node" aria-hidden="true"></span><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Lip reader</h4><p>Our model, tuned to you, turns lip movement into words every 100 ms.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Context check</h4><p>A language model uses the conversation to fix look-alike words like pat, bat and mat. It never adds ideas.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
         <li><span class="node" aria-hidden="true"></span><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
         <li><span class="node" aria-hidden="true"></span><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
       </ol>
