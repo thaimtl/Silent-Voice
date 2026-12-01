@@ -120,20 +120,7 @@
 
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const c = buf[y * cols + x]; if (c) px(g, x, y, c, 1, 0.9); }
 
-    // Wall sign and the hackathon clock.
-    const fs = Math.max(10, Math.round(g.cell * 2));
-    ctx.font = `500 ${fs}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
-    const box = (x0, y0, text, fill, stroke, color) => {
-      const w = Math.ceil(ctx.measureText(text).width / g.cell) + 4;
-      for (let y = y0; y < y0 + 5; y++) for (let x = x0; x < x0 + w; x++) px(g, x, y, y === y0 || y === y0 + 4 || x === x0 || x === x0 + w - 1 ? stroke : fill, 1, 1);
-      ctx.fillStyle = color; ctx.fillText(text, g.ox + (x0 + 2) * g.cell, g.oy + (y0 + 2.5) * g.cell);
-      return w;
-    };
-    if (!narrow) box(6, 2, 'CAL HACKS 13.0', P.white, '#c4c5cb', P.ink);
-    const secs = 35 * 3600 + 12 * 60 + Math.floor(ms / 1000) % 60;
-    const clock = `${String(Math.floor(secs / 3600)).padStart(2, '0')}:${String(Math.floor(secs / 60) % 60).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
-    ctx.font = `600 ${fs}px Geist, system-ui, sans-serif`;
-    box(narrow ? 2 : 6, narrow ? 2 : 8, clock, '#1b1b21', '#1b1b21', P.hot);
+    ctx.textBaseline = 'middle';
 
     // What the phone speaks, in the teammate's own voice.
     if (cur) {
