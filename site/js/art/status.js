@@ -25,7 +25,7 @@
         if (!corner) set(x, y, e ? edge : fill);
       }
     };
-    const fs = Math.round(cell * 2.6);
+    const fs = Math.max(Math.round(cell * 2.6), Math.round(11 * Math.min(devicePixelRatio || 1, 2)));
     ctx.font = `500 ${fs}px Geist, system-ui, sans-serif`;
     const textW = (str) => Math.ceil(ctx.measureText(str).width / cell);
     const text = (str, x, y, color, align = 'left') => texts.push({ str, x, y, color, align });

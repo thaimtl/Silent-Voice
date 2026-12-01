@@ -8,7 +8,9 @@
 <meta property="og:title" content="Silent Voice">
 <meta property="og:description" content="Mouth the words. Be heard in your own voice.">
 <meta property="og:image" content="img/og.png">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/og.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,10 +49,11 @@
       <form class="signup" action="#" data-waitlist>
         <label class="vh" for="email-hero">Email address</label>
         <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <input type="hidden" name="source" value="hero">
         <button class="btn dark" type="submit">Get early access</button>
       </form>
       <p class="fine" data-status></p>
-      <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0 <span class="arrow" aria-hidden="true">&darr;</span></a>
+      <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0&nbsp;<span class="arrow" aria-hidden="true">&darr;</span></a>
     </div>
 
     <figure class="phone" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
@@ -129,7 +132,7 @@
         </li>
         <li>
           <span class="stage-k">Then</span>
-          <div><h3>Silent speech for everyone</h3><p>Take calls and dictate without a sound, in an open office, on a train or late at night. Big tech is building new hardware for this. We license an engine that runs on the cameras already in phones, laptops and glasses.</p></div>
+          <div><h3>Silent speech for everyone</h3><p>Take calls and dictate without a sound, in an open office, on a train or late at night. We license an engine that runs on the cameras already in phones, laptops and glasses.</p></div>
         </li>
       </ol>
     </div>
@@ -149,6 +152,16 @@
       <div class="lane"><span class="lane-k">Silent Voice</span><canvas data-lane="voice"></canvas></div>
       <div class="lane dimmed"><span class="lane-k">Typing to speak</span><canvas data-lane="typed"></canvas></div>
     </figure>
+    <div class="pipe-wrap">
+      <h3 class="pipe-title">Under the hood</h3>
+      <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
+        <li><canvas class="node-art" data-icon="camera" aria-hidden="true"></canvas><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
+        <li><canvas class="node-art" data-icon="lips" aria-hidden="true"></canvas><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
+        <li><canvas class="node-art" data-icon="context" aria-hidden="true"></canvas><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
+        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
+        <li><canvas class="node-art" data-icon="out" aria-hidden="true"></canvas><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -180,7 +193,7 @@
           <div class="sessions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
           <span class="mini-k">Tuned to your lips</span>
         </div>
-        <h3>Learns how you speak</h3><p>The lip reader tunes itself to your face. Every session you choose to share makes it more accurate.</p>
+        <h3>Learns how you speak</h3><p>The lip reader tunes itself to your face, so it gets better the more you use it.</p>
       </article>
       <article>
         <div class="mini ask" aria-hidden="true">
@@ -222,7 +235,7 @@
     </div>
     <div class="bet">
       <span class="ev-k">Our bet</span>
-      <p><b>The model, not the hardware.</b> We pair our own lip-reading vision model with a language model that understands the conversation, and our ML team is pushing that pairing past the frontier, so silent speech runs accurately and in real time on cameras people already own. Starting with people who have no fallback holds us to the highest bar, and every consented session raises it.</p>
+      <p><b>The model, not the hardware.</b> Our ML team is pushing our own lip-reading model past the frontier, paired with a language model that follows the conversation, so silent speech runs in real time on cameras people already own. Starting with people who have no fallback holds us to the highest bar.</p>
     </div>
   </div>
 </section>
@@ -232,7 +245,7 @@
     <header class="sec-head">
       <p class="label">Proof of concept</p>
       <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
-      <p>Four McGill students fine-tuned a lip reader and cloned a teammate's voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
+      <p>Four McGill students tuned an off-the-shelf lip reader to one teammate and cloned his voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
     </header>
     <figure class="hack-wrap">
       <canvas class="hack" aria-hidden="true"></canvas>
@@ -285,17 +298,6 @@
         <li><canvas class="st-art" data-art="access" aria-hidden="true"></canvas><span class="st-k">After that</span><div><h4>Early access</h4><p>The app opens to patients on the waitlist first, with silent dictation on the same engine after.</p></div></li>
       </ol>
     </div>
-    <div class="pipe-wrap">
-      <h3 class="pipe-title">Under the hood</h3>
-      <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
-        <li><canvas class="node-art" data-icon="camera" aria-hidden="true"></canvas><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
-        <li><canvas class="node-art" data-icon="lips" aria-hidden="true"></canvas><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
-        <li><canvas class="node-art" data-icon="context" aria-hidden="true"></canvas><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
-        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
-        <li><canvas class="node-art" data-icon="out" aria-hidden="true"></canvas><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
-      </ol>
-      <p class="loop"><span class="loop-ico" aria-hidden="true"></span>Every session you choose to share trains your model, so it keeps getting better.</p>
-    </div>
   </div>
 </section>
 
@@ -336,6 +338,7 @@
     <nav aria-label="Footer">
       <a href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Write-up</a>
       <a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@silentvoice.ai?subject=Investor%20intro">For investors</a>
       <a href="mailto:hello@silentvoice.ai">Contact</a>
     </nav>
     <p>&copy; 2026 Silent Voice</p>

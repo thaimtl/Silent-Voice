@@ -234,7 +234,7 @@
 
     // Quiet zone sign hanging from the ceiling (wide layouts only, phones crop to the speaker).
     if (!narrow) {
-      const fs = Math.max(11, Math.round(g.cell * 2));
+      const fs = Math.max(Math.round(12 * Math.min(devicePixelRatio || 1, 2)), Math.round(g.cell * 2));
       ctx.font = `500 ${fs}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
       const sign = 'Quiet zone', sw = Math.ceil(ctx.measureText(sign).width / g.cell) + 4, sx = 62, sy = 2;
       for (const cx of [sx + 2, sx + sw - 3]) for (let y = 0; y < sy; y++) px(g, cx, y, P.leg, 1, 0.9);
@@ -245,7 +245,7 @@
     // What the other person on the call hears, in the speaker's own voice.
     if (cur) {
       const shown = cur.words.filter((w) => t >= w.a).map((w) => w.w).join(' ');
-      const bf = Math.max(11, Math.round(g.cell * 2.1));
+      const bf = Math.max(Math.round(12 * Math.min(devicePixelRatio || 1, 2)), Math.round(g.cell * 2.1));
       ctx.font = `500 ${bf}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
       const full = ctx.measureText(cur.words.map((w) => w.w).join(' ')).width;
       const wC = Math.ceil(full / g.cell) + 9, hC = Math.ceil(bf / g.cell) + 3;
