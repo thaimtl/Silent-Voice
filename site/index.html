@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body data-endpoint="" data-contact="hello@silentvoice.ai">
+<body data-supabase-url="https://bprzjdfpxmyohymutehj.supabase.co" data-supabase-key="sb_publishable_LE6Sd4azoK-f_qECvG8QCQ_xvJTOyfV">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -52,6 +52,7 @@
         <label class="vh" for="email-hero">Email address</label>
         <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
         <input type="hidden" name="source" value="hero">
+        <input type="text" name="_gotcha" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn dark" type="submit">Get early access</button>
       </form>
       <p class="fine" data-status role="status"></p>
@@ -309,12 +310,15 @@
     <h2 id="join-h">Lost your voice, or love someone who has?</h2>
     <p>Join the early access list. We'll reach out as soon as the app is ready to try.</p>
     <form class="signup stacked" action="#" data-waitlist>
+      <input type="hidden" name="source" value="cta">
+      <input type="text" name="_gotcha" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset class="who">
         <legend class="vh">I'm signing up as</legend>
         <label><input type="radio" name="who" value="patient" checked><span>I lost my voice</span></label>
         <label><input type="radio" name="who" value="family"><span>Family or caregiver</span></label>
         <label><input type="radio" name="who" value="clinician"><span>Clinician</span></label>
         <label><input type="radio" name="who" value="dictation"><span>I want silent dictation</span></label>
+        <label><input type="radio" name="who" value="investor"><span>Investor</span></label>
       </fieldset>
       <div class="signup-row">
       <label class="vh" for="email-cta">Email address</label>
@@ -324,7 +328,7 @@
     </form>
     <p class="fine" data-status role="status">We'll only email you about Silent Voice.</p>
     <div class="cta-actions">
-      <a class="btn ghost" href="mailto:hello@silentvoice.ai?subject=Investor%20intro">Investor? Get in touch</a>
+      <a class="btn ghost" href="#join" data-pick="investor">Investor? Get in touch</a>
       <a class="btn ghost" href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">See the prototype code</a>
     </div>
   </div>
@@ -340,8 +344,8 @@
     <nav aria-label="Footer">
       <a href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Devpost write-up</a>
       <a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:hello@silentvoice.ai?subject=Investor%20intro">For investors</a>
-      <a href="mailto:hello@silentvoice.ai">Contact</a>
+      <a href="#join" data-pick="investor">For investors</a>
+      <a href="#join">Contact</a>
     </nav>
     <p>&copy; 2026 Silent Voice</p>
   </div>

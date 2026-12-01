@@ -9,9 +9,6 @@ Preview it locally:
 python3 -m http.server 4321 -d site
 ```
 
-Before launch:
-
-- Set `data-endpoint` on `<body>` in `index.html` to a form service URL (Formspree, Loops) so waitlist signups are stored.
-  Without it, the form opens a prefilled email to `data-contact` instead.
-- Replace the placeholder contact address `hello@silentvoice.ai` with the real one.
-- Use an absolute URL for `og:image` once the domain is known.
+Signups from both forms go into the `waitlist` table in Supabase, using the public key set on `<body>` in `index.html`.
+The table and its insert-only security rule live in `supabase/migrations/`, applied with `supabase db push`.
+Read signups in the Supabase dashboard under Table Editor, or with `select * from waitlist order by created_at desc`.
