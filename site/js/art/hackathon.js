@@ -43,14 +43,15 @@
       '.....sSSSS.....',
       '....sss........',
     ],
+    // Side part, swept to his left.
     part: [
-      '....hhhHH....',
-      '..HHHHhhHHH..',
+      '....HHHHH....',
+      '..HHHHHHHHH..',
+      '.HHhhhhhHHHH.',
       '.HHHHHHHHHHH.',
-      '.HHHHHHHHHHH.',
-      '.HHSSSSSHHHH.',
-      '.HSSSSSSSSHH.',
-      '.SSBBSSSBBSs.',
+      '.HHSSHHHHHHH.',
+      '.HSSSSSHHHHH.',
+      '.HSSSSSSSSHs.',
       'SSSSSSSSSSSsS',
       'SSSSESSSESSsS',
       '.SSSSSSSSSSs.',
@@ -61,25 +62,24 @@
       '....sSSSs....',
       '.....sss.....',
     ],
-    long: [
-      '....hhHHH....',
-      '..HHhhHHHHH..',
-      '.HHHHHHHHHHH.',
+    // Full textured fringe down to the frames.
+    fringe: [
+      '...HHHHHHH...',
+      '..HHHHHHHHH..',
+      '.HHhhhhhhHHH.',
       'HHHHHHHHHHHHH',
-      'HHHHSSSSHHHHH',
-      'HHHSSSSSSSHHH',
-      'HHSBBSSSBBsHH',
-      'HHSSSSSSSSsHH',
-      'HHSSESSSESsHH',
-      'HHSSSSSSSSsHH',
-      'HHSSSSNSSSsHH',
-      'HHHSSSSSSsHHH',
-      'HHHSSMMMSsHHH',
-      'HHHHSSSSsHHHH',
-      'HHHH.sSs.HHHH',
-      '.HHH.sss.HHH.',
-      '.HH.......HH.',
-      '.HH.......HH.',
+      'HHHHHHHHHHHHH',
+      '.HHSHHHSHHSH.',
+      '.HSSSSSSSSSH.',
+      'SSSSSSSSSSSsS',
+      'SSSSESSSESSsS',
+      '.SSSSSSSSSSs.',
+      '.SSSSSNSSSSs.',
+      '..SSSSSSSSs..',
+      '..SSSMMMSSs..',
+      '...SSSSSSs...',
+      '....sSSSs....',
+      '.....sss.....',
     ],
     // Snapback worn backwards: the opening and strap face us.
     snap: [
@@ -89,7 +89,7 @@
       '.KKKKHHHKKKK.',
       '.KKKkkkkkKKK.',
       '.HSSSSSSSSSH.',
-      '.SSBBSSSBBSs.',
+      '.HSSSSSSSSsH.',
       'SSSSSSSSSSSsS',
       'SSSSESSSESSsS',
       '.SSSSSSSSSSs.',
@@ -115,7 +115,7 @@
       hillFar: '#c6d1c3', hill: '#acbca8', hillD: '#9cad98',
       desk: '#e4e5e9', deskEdge: '#c6c7cd', leg: '#c4c5cb', floor: '#ececef', base: '#dcdde1',
       silver: '#d9dadf', silverL: '#eef0f3', grey: '#8e9098', greyL: '#a4a6ad', lapBase: '#b9bbc2',
-      chair: '#4a4b53', chairLeg: '#9a9ba3', shoe: '#2f3036', string: '#eceef1',
+      mouth: '#6b3d38', chair: '#4a4b53', chairLeg: '#9a9ba3', shoe: '#2f3036', string: '#eceef1',
       gg: '#c8472b', ggD: '#a83b25', ggL: '#d9694c',
     };
     const buf = new Array(cols * rows);
@@ -191,25 +191,28 @@
         rect(cx - 6, top, cx + 6, top, o.shirtD); rect(cx - 1, top, cx + 1, top, o.shirt);
         for (const s of [-1, 1]) { rect(cx + s, top + 1, cx + s, top + 2, P.string); }
       }
+      const hx = cx + (o.lean || 0);
       const spr = HEADS[o.head], map = { H: o.hair, h: o.hairL, K: o.hat, k: o.hatD, R: o.brim, S: o.skin, s: o.skinD, B: o.skin, N: o.skinD, M: o.lip, E: blink(o.seed) ? o.skinD : P.ink };
-      for (let r = 0; r < spr.length; r++) for (let c = 0; c < spr[r].length; c++) { const ch = spr[r][c]; if (ch !== '.') set(cx - 6 + c, cy - 8 + r, map[ch]); }
+      for (let r = 0; r < spr.length; r++) for (let c = 0; c < spr[r].length; c++) { const ch = spr[r][c]; if (ch !== '.') set(hx - 6 + c, cy - 8 + r, map[ch]); }
       // Thin frames: a rim around each eye, a bridge, temples back to the ears.
-      const gc = o.glasses, lo = o.browline ? mix(o.skin, gc, 0.35) : mix(gc, o.skin, 0.35), lens = mix(o.skin, '#ffffff', 0.45), ey = cy;
+      const gc = o.glasses, lo = mix(o.skin, gc, o.browline ? 0.15 : 0.3), lens = mix(o.skin, '#ffffff', 0.45), ey = cy;
       const [e0, e1] = o.turn ? [0, 4] : [-2, 2];
       for (const e of [e0, e1]) {
-        const ex = cx + e;
+        const ex = hx + e;
         rect(ex - 1, ey - 1, ex + 1, ey - 1, gc);
         set(ex - 1, ey, lens); set(ex + 1, ey, lens);
         rect(ex - 1, ey + 1, ex + 1, ey + 1, lo);
       }
-      set(cx + e0 - 2, ey, gc); set(cx + e1 + 2, ey, gc); set(cx + (e0 + e1) / 2, ey - 1, gc);
-      if (o.turn) rect(cx - 4, ey - 1, cx - 3, ey - 1, gc);
-      else { set(cx - 5, ey - 1, gc); set(cx + 5, ey - 1, gc); }
+      set(hx + e0 - 2, ey, gc); set(hx + e1 + 2, ey, gc); set(hx + (e0 + e1) / 2, ey - 1, gc);
+      if (o.turn) rect(hx - 4, ey - 1, hx - 3, ey - 1, gc);
+      else { set(hx - 5, ey - 1, gc); set(hx + 5, ey - 1, gc); }
       // Mouth: Austin mouths in coral, the asker talks out loud with an ink opening.
-      const mx = cx + (o.turn ? 3 : 0), my = cy + 4, lv = o.speaking ? level : -1, open = o.silent ? P.hot : o.lip;
-      if (lv === 1) { set(mx - 1, my, open); set(mx, my, P.ink); set(mx + 1, my, open); set(mx, my + 1, open); }
-      else if (lv === 2) { rect(mx - 1, my - 1, mx + 1, my - 1, open); rect(mx - 1, my, mx + 1, my, P.ink); rect(mx - 1, my + 1, mx + 1, my + 1, open); }
-      else if (lv === 0 && o.silent) rect(mx - 1, my, mx + 1, my, P.hot);
+      const mx = hx + (o.turn ? 3 : 0), my = cy + 4, lv = o.speaking ? level : -1, open = o.silent ? P.hot : o.lip;
+      if (o.silent && lv === 1) { set(mx - 1, my, open); set(mx, my, P.ink); set(mx + 1, my, open); set(mx, my + 1, open); }
+      else if (o.silent && lv === 2) { rect(mx - 1, my - 1, mx + 1, my - 1, open); rect(mx - 1, my, mx + 1, my, P.ink); rect(mx - 1, my + 1, mx + 1, my + 1, open); }
+      else if (o.silent && lv === 0) rect(mx - 1, my, mx + 1, my, P.hot);
+      else if (lv === 1) { set(mx - 1, my, open); set(mx, my, P.mouth); set(mx + 1, my, open); }
+      else if (lv === 2) { rect(mx - 1, my, mx + 1, my, P.mouth); set(mx, my + 1, open); set(mx - 1, my + 1, o.skinD); set(mx + 1, my + 1, o.skinD); }
     }
     // Laptop lid seen from behind, with its base on the table.
     const laptop = (cx, mac) => {
@@ -233,10 +236,12 @@
 
     const xs = narrow ? [45, 68, 92, 115] : [44, 68, 92, 116];
     const [A, S, T, U] = xs;
-    const asker = { head: 'turn', turn: true, skin: '#d9b496', skinD: '#c49d80', hair: '#211d1e', hat: '#3f4a6b', hatD: '#343d5a', brim: '#2c3450', shirt: '#b7bac3', shirtD: '#a3a6b0', lip: '#a87866', pants: '#3f4150', glasses: '#2a2a30', speaking: asking, seed: 300 };
-    const austin = { head: 'part', skin: '#ecd6c6', skinD: '#dcc0ad', hair: '#3a2c25', hairL: '#5a463b', shirt: '#6a7894', shirtD: '#5a6884', hood: true, lip: '#c98f80', pants: '#2f3240', glasses: '#2a2a30', browline: true, silent: answering, speaking: answering, seed: 0 };
-    const typer1 = { head: 'long', skin: '#efd4c0', skinD: '#dfbda7', hair: '#6b3f2a', hairL: '#87543a', shirt: '#7f9483', shirtD: '#6f8473', hood: true, lip: '#c98f80', pants: '#3f4150', glasses: '#8b8c95', seed: 2600 };
-    const typer2 = { head: 'snap', skin: '#8d6450', skinD: '#77513f', hair: '#211d1e', hat: '#8fa3c8', hatD: '#d6d7dc', shirt: '#e8c48c', shirtD: '#d8b077', lip: '#6d4a3c', pants: '#5b6478', glasses: '#c9cad0', seed: 1500 };
+    const hair = { hair: '#18171a', hairL: '#403f48' };
+    const lipOf = (skin) => mix(skin, '#b86e5e', 0.5);
+    const asker = { head: 'turn', turn: true, lean: 1, skin: '#e8c8ae', skinD: '#d4b096', ...hair, hair: '#141416', hat: '#3f4a6b', hatD: '#343d5a', brim: '#2c3450', shirt: '#b7bac3', shirtD: '#a3a6b0', lip: lipOf('#e8c8ae'), pants: '#3f4150', glasses: '#2a2a30', speaking: asking, seed: 300 };
+    const austin = { head: 'part', skin: '#f2d7c3', skinD: '#e0c0aa', ...hair, shirt: '#6a7894', shirtD: '#5a6884', hood: true, lip: '#c98f80', pants: '#2f3240', glasses: '#2a2a30', browline: true, silent: answering, speaking: answering, seed: 0 };
+    const typer1 = { head: 'fringe', skin: '#edd0b9', skinD: '#dab9a0', ...hair, hair: '#1f1b1a', hairL: '#45403f', shirt: '#7f9483', shirtD: '#6f8473', hood: true, lip: lipOf('#edd0b9'), pants: '#3f4150', glasses: '#8b8c95', seed: 2600 };
+    const typer2 = { head: 'snap', skin: '#f0d3bd', skinD: '#dcbba3', ...hair, hat: '#8fa3c8', hatD: '#d6d7dc', shirt: '#e8c48c', shirtD: '#d8b077', lip: lipOf('#f0d3bd'), pants: '#5b6478', glasses: '#7a5236', seed: 1500 };
     [[A, asker], [S, austin], [T, typer1], [U, typer2]].forEach(([x, o]) => under(x, o));
     [[A, asker], [S, austin], [T, typer1], [U, typer2]].forEach(([x, o]) => person(x, o));
 
