@@ -217,8 +217,10 @@ h1 { font-size: clamp(44px, 5.4vw, 74px); line-height: 1; letter-spacing: -0.055
 /* Status */
 .status { margin-top: clamp(56px, 7vw, 96px); }
 .status-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
-.status-list li { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.st-art { display: block; width: 100%; height: 120px; margin-bottom: 4px; border-radius: 12px; background: var(--bg-2); }
+.status-list li { display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .status-list li.now { border-color: var(--ink); }
+.status-list li > :not(.st-art) { margin-left: 8px; margin-right: 8px; }
 .st-k { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .st-k::before { content: ""; width: 8px; height: 8px; background: #c9cace; }
 .now .st-k { color: var(--ink); }
@@ -231,11 +233,11 @@ h1 { font-size: clamp(44px, 5.4vw, 74px); line-height: 1; letter-spacing: -0.055
 .pipe-wrap { margin-top: clamp(56px, 7vw, 96px); }
 .pipe-title { font-size: 21px; letter-spacing: -0.03em; font-weight: 500; margin-bottom: 28px; }
 .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
-.pipe::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); }
-.pipe::after { content: ""; position: absolute; top: 3px; left: 0; width: 7px; height: 7px; background: var(--accent); animation: packet 3.2s linear infinite; }
+.pipe::before { content: ""; position: absolute; left: 26px; right: 26px; top: 28px; height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); }
+.pipe::after { content: ""; position: absolute; top: 25px; left: 0; width: 7px; height: 7px; background: var(--accent); animation: packet 3.2s linear infinite; }
 @keyframes packet { from { left: 0; } to { left: calc(100% - 7px); } }
 .pipe li { position: relative; padding-right: 24px; }
-.node { display: block; width: 13px; height: 13px; margin-bottom: 22px; background: var(--ink); position: relative; z-index: 1; }
+.node-art { display: block; width: 56px; height: 56px; margin-bottom: 20px; position: relative; z-index: 1; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); image-rendering: pixelated; }
 .pipe h4 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
 .pipe p { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
 .loop { display: flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 20px; background: var(--bg-2); border-radius: var(--radius); font-size: 16px; color: var(--ink-2); }
@@ -330,12 +332,12 @@ h1 { font-size: clamp(44px, 5.4vw, 74px); line-height: 1; letter-spacing: -0.055
   .stats div + div { border-top: 1px solid var(--dark-line); margin-top: 24px; }
   .features { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .status-list { grid-template-columns: 1fr; row-gap: 12px; }
-  .pipe { grid-template-columns: 1fr; gap: 24px; padding-left: 32px; }
-  .pipe::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; background: repeating-linear-gradient(180deg, var(--line-2) 0 4px, transparent 4px 8px); }
-  .pipe::after { left: 3px; animation-name: packet-v; }
+  .pipe { grid-template-columns: 1fr; gap: 28px; padding-left: 76px; }
+  .pipe::before { left: 28px; right: auto; top: 28px; bottom: 28px; width: 1px; height: auto; background: repeating-linear-gradient(180deg, var(--line-2) 0 4px, transparent 4px 8px); }
+  .pipe::after { left: 25px; animation-name: packet-v; }
   @keyframes packet-v { from { top: 0; } to { top: calc(100% - 7px); } }
   .pipe li { padding-right: 0; }
-  .node { position: absolute; left: -32px; top: 2px; margin: 0; }
+  .node-art { position: absolute; left: -76px; top: 0; margin: 0; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }

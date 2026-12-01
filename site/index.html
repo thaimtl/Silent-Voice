@@ -276,19 +276,19 @@
     <div class="status">
       <h3 class="pipe-title">Where we are today</h3>
       <ol class="status-list">
-        <li class="now"><span class="st-k">In progress</span><div><h4>Training our own lip reader</h4><p>Built for silent speech and trained on recordings from consenting speakers, so we own the data it learns from.</p></div></li>
-        <li><span class="st-k">Up next</span><div><h4>Clinical pilots</h4><p>Testing with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations and improve it.</p></div></li>
-        <li><span class="st-k">After that</span><div><h4>Early access</h4><p>The app opens to patients on the waitlist first, with silent dictation on the same engine after.</p></div></li>
+        <li class="now"><canvas class="st-art" data-art="train" aria-hidden="true"></canvas><span class="st-k">In progress</span><div><h4>Training our own lip reader</h4><p>Built for silent speech and trained on recordings from consenting speakers, so we own the data it learns from.</p></div></li>
+        <li><canvas class="st-art" data-art="pilot" aria-hidden="true"></canvas><span class="st-k">Up next</span><div><h4>Clinical pilots</h4><p>Testing with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations and improve it.</p></div></li>
+        <li><canvas class="st-art" data-art="access" aria-hidden="true"></canvas><span class="st-k">After that</span><div><h4>Early access</h4><p>The app opens to patients on the waitlist first, with silent dictation on the same engine after.</p></div></li>
       </ol>
     </div>
     <div class="pipe-wrap">
       <h3 class="pipe-title">Under the hood</h3>
       <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
-        <li><span class="node" aria-hidden="true"></span><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
-        <li><span class="node" aria-hidden="true"></span><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
+        <li><canvas class="node-art" data-icon="camera" aria-hidden="true"></canvas><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
+        <li><canvas class="node-art" data-icon="lips" aria-hidden="true"></canvas><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
+        <li><canvas class="node-art" data-icon="context" aria-hidden="true"></canvas><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
+        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
+        <li><canvas class="node-art" data-icon="out" aria-hidden="true"></canvas><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
       </ol>
       <p class="loop"><span class="loop-ico" aria-hidden="true"></span>Every session you choose to share trains your model, so it keeps getting better.</p>
     </div>
