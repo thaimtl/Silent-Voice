@@ -145,6 +145,7 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
 .hero-label:hover { color: var(--ink); }
 .label { text-wrap: balance; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .label::before { content: ""; flex: none; align-self: flex-start; margin-top: .5em; width: 8px; height: 8px; background: var(--accent); }
+.sec-head h2 .soft { color: #85878f; }
 .sec-head h2, .cta h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.05em; }
 .sec-head > p:not(.label) { margin-top: 22px; color: var(--ink-2); font-size: clamp(18px, 1.5vw, 20px); max-width: 34em; }
 
