@@ -7,10 +7,12 @@
 <meta name="description" content="Silent Voice reads your lips through your phone or laptop camera and speaks for you in your own cloned voice, live, in person and on calls. Built for people who lost their voice box.">
 <meta property="og:title" content="Silent Voice">
 <meta property="og:description" content="Mouth the words. Be heard in your own voice.">
-<meta property="og:image" content="img/og.png">
+<meta property="og:image" content="https://silent-voice-mocha.vercel.app/img/og.png">
+<meta property="og:url" content="https://silent-voice-mocha.vercel.app/">
+<link rel="canonical" href="https://silent-voice-mocha.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="img/og.png">
+<meta name="twitter:image" content="https://silent-voice-mocha.vercel.app/img/og.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,11 +54,11 @@
         <input type="hidden" name="source" value="hero">
         <button class="btn dark" type="submit">Get early access</button>
       </form>
-      <p class="fine" data-status></p>
+      <p class="fine" data-status role="status"></p>
       <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0&nbsp;<span class="arrow" aria-hidden="true">&darr;</span></a>
     </div>
 
-    <figure class="phone" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
+    <figure class="phone" role="img" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
       <div class="screen">
         <div class="island" aria-hidden="true"></div>
         <div class="sb" aria-hidden="true">
@@ -98,8 +100,8 @@
     <h2 class="statement" data-scrub>A laryngectomy removes the voice box. Patients wake up with no voice at all. Their lips still move, and the words are all still there. Only the sound is gone.</h2>
     <div class="compare">
       <article class="card">
-        <h3>Today, an electrolarynx</h3>
-        <p>A buzzer pressed against the neck. It sounds robotic, ties up a hand, and is hard to follow on the phone.</p>
+        <h3>Today, often an electrolarynx</h3>
+        <p>A buzzer held against the neck. The voice sounds mechanical, it ties up a hand, and it can be hard to follow on the phone.</p>
       </article>
       <article class="card hl">
         <h3>With Silent Voice</h3>
@@ -116,7 +118,7 @@
       <h2 id="vision-h">Built for the people who need it. Then for everyone who wants it.</h2>
       <p>For most people, silent speech will be a convenience. For someone without a voice box, it's the only voice they have. So they get it first, and the same engine then reaches anyone who can't, or shouldn't, make a sound.</p>
     </header>
-    <figure class="scene-wrap">
+    <figure class="scene-wrap" aria-label="Illustration: under a Quiet zone sign in an open office, a worker takes a call by mouthing the words while their voice is heard on the call.">
       <canvas class="scene" aria-hidden="true"></canvas>
       <figcaption>Take the call. Keep the quiet.</figcaption>
     </figure>
@@ -124,11 +126,11 @@
       <ol class="stages">
         <li class="on">
           <span class="stage-k">Now</span>
-          <div><h3>People who lost their voice box</h3><p>Laryngectomy patients, who go weeks after surgery with no voice at all and need help for life. A monthly subscription sold straight to them.</p></div>
+          <div><h3>People who lost their voice box</h3><p>Laryngectomy patients, who can go weeks after surgery with no voice at all, and often live with a voice that doesn't sound like their own. Offered directly to patients as a monthly subscription.</p></div>
         </li>
         <li>
           <span class="stage-k">Next</span>
-          <div><h3>Everyone who can't make a sound</h3><p>People with a tracheostomy, ALS, head and neck cancer or doctor's orders to rest their voice. Same app, same engine, a much larger group of patients.</p></div>
+          <div><h3>All voice loss</h3><p>People with a tracheostomy, head and neck cancer, vocal cord damage or doctor's orders to rest their voice. Same app, same engine, many more patients.</p></div>
         </li>
         <li>
           <span class="stage-k">Then</span>
@@ -158,7 +160,7 @@
         <li><canvas class="node-art" data-icon="camera" aria-hidden="true"></canvas><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
         <li><canvas class="node-art" data-icon="lips" aria-hidden="true"></canvas><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
         <li><canvas class="node-art" data-icon="context" aria-hidden="true"></canvas><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
-        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as it locks.</p></li>
+        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as the system is sure of it.</p></li>
         <li><canvas class="node-art" data-icon="out" aria-hidden="true"></canvas><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
       </ol>
     </div>
@@ -168,9 +170,9 @@
 <section class="section" id="product" aria-labelledby="product-h">
   <div class="wrap">
     <header class="sec-head">
-      <p class="label">Product</p>
+      <p class="label">The app we're building</p>
       <h2 id="product-h">Built for everyday conversations.</h2>
-      <p>Works with any camera you already have: your phone, your laptop, or the one on your video call.</p>
+      <p>Phone first, and it works with any camera you already have, including your laptop's.</p>
     </header>
     <div class="features">
       <article>
@@ -185,7 +187,7 @@
           <p class="them"><span>Mom</span>Are you coming on Friday?</p>
           <p class="you"><span>You, in your voice</span>Yes, I'll be there by six.</p>
         </div>
-        <h3>Works on any call</h3><p>Phone and video calls hear your voice directly, and the other side is captioned on your screen.</p>
+        <h3>Works on any call</h3><p>People on phone and video calls hear your voice directly, and you see their side as captions on your screen.</p>
       </article>
       <article>
         <div class="mini" aria-hidden="true">
@@ -217,25 +219,25 @@
       <article>
         <span class="ev-k">The need</span>
         <strong>70%</strong>
-        <p>of laryngectomy patients preferred a simple phrase app to writing, even though it got only 43% right on the first try.</p>
+        <p>of laryngectomy patients in a small Vanderbilt study preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.</p>
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/" target="_blank" rel="noopener">Vanderbilt study, 2026</a>
       </article>
       <article>
         <span class="ev-k">The hardware bet</span>
         <strong>~$2B</strong>
-        <p>reportedly paid by Apple for Q.ai, which reads tiny facial skin movements for future headphones and glasses.</p>
+        <p>reportedly paid by Apple for Q.ai, whose patents describe reading tiny facial skin movements for silent speech in headphones or glasses.</p>
         <a href="https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html" target="_blank" rel="noopener">Engadget, 2026</a>
       </article>
       <article>
         <span class="ev-k">The hardware bet</span>
         <strong>$499</strong>
-        <p>for silent-speech glasses a YC-backed startup began preselling this fall, shipping in 2027.</p>
+        <p>early-bird price for silent-speech glasses from a YC-backed startup, which opened reservations in October 2026 and expects to ship in early 2027.</p>
         <a href="https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence" target="_blank" rel="noopener">Digital Trends, 2026</a>
       </article>
     </div>
     <div class="bet">
       <span class="ev-k">Our bet</span>
-      <p><b>The model is the moat.</b> Our ML team is building our own lip-reading model, paired with a language model that follows the conversation, and every gain ships as an update to devices people already have. Starting with people who have no fallback holds us to the highest bar.</p>
+      <p><b>The model is the moat.</b> Our ML team is building our own lip-reading model, paired with a language model that follows the conversation, so every gain can ship as a software update to devices people already have. Starting with people who rely on it every day holds us to the highest bar.</p>
     </div>
   </div>
 </section>
@@ -247,7 +249,7 @@
       <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
       <p>Four McGill students tuned an off-the-shelf lip reader to one teammate and cloned his voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
     </header>
-    <figure class="hack-wrap">
+    <figure class="hack-wrap" role="img" aria-label="Illustration: at the hackathon, a teammate asks Austin about the weekend. Austin mouths his answer without a sound and a phone on the table speaks it in his voice.">
       <canvas class="hack" aria-hidden="true"></canvas>
     </figure>
     <div class="poc-links">
@@ -259,7 +261,7 @@
       <ul class="rows">
         <li><a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener"><span class="r-k">Open source</span><span class="r-t">The full prototype on GitHub</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
         <li><a href="https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/" target="_blank" rel="noopener"><span class="r-k">CTV News</span><span class="r-t">McGill students' project aims to give cancer patients their voice back</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-        <li><a href="https://reporter.mcgill.ca/silent_voice_cal_hacks/" target="_blank" rel="noopener"><span class="r-k">McGill Reporter</span><span class="r-t">Silent Voice at Cal Hacks 13.0</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://reporter.mcgill.ca/silent_voice_cal_hacks/" target="_blank" rel="noopener"><span class="r-k">McGill Reporter</span><span class="r-t">McGill students' Silent Voice captures second place at world's largest collegiate hackathon</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
       </ul>
     </div>
   </div>
@@ -278,13 +280,13 @@
         <ul>
           <li>Laptop, webcam and sensor pads on the face</li>
           <li>An off-the-shelf lip reader, tuned to one speaker</li>
-          <li>Built for a two-minute demo call</li>
+          <li>Built for one live demo call</li>
         </ul>
       </article>
       <article class="card hl">
         <h3>Silent Voice app</h3>
         <ul>
-          <li>A phone app, camera only, nothing on your face</li>
+          <li>A phone-first app, camera only, nothing on your face</li>
           <li>Our own lip-reading model, built for silent speech</li>
           <li>Made for everyday life, in person and on calls</li>
         </ul>
@@ -320,7 +322,7 @@
       <button class="btn dark" type="submit">Get early access</button>
       </div>
     </form>
-    <p class="fine" data-status>We'll only email you about Silent Voice.</p>
+    <p class="fine" data-status role="status">We'll only email you about Silent Voice.</p>
     <div class="cta-actions">
       <a class="btn ghost" href="mailto:hello@silentvoice.ai?subject=Investor%20intro">Investor? Get in touch</a>
       <a class="btn ghost" href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">See the prototype code</a>
@@ -336,7 +338,7 @@
       <span>Silent Voice</span>
     </a>
     <nav aria-label="Footer">
-      <a href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Write-up</a>
+      <a href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Devpost write-up</a>
       <a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:hello@silentvoice.ai?subject=Investor%20intro">For investors</a>
       <a href="mailto:hello@silentvoice.ai">Contact</a>

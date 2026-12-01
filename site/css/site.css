@@ -11,10 +11,8 @@
   --accent-text: #d13a17;
   --cool: #6f8cff;
   --screen: #0d0d10;
-  --pixel-dim: #2a2a30;
   --hero-bg: #0d0d10;
   --dark: #0d0d10;
-  --dark-2: #17171b;
   --dark-line: rgba(255, 255, 255, 0.1);
   --dark-muted: #a1a1a8;
   --radius: 8px;
@@ -89,7 +87,7 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
 .fine.ok { color: var(--accent-text); }
 .proof-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 24px; font-size: 15px; color: var(--ink-2); text-decoration: none; }
 .proof-link:hover { color: var(--ink); }
-.fine:empty { display: none; }
+.fine:empty { margin: 0; }
 .proof-link .arrow { transition: transform .3s var(--ease); }
 .proof-link:hover .arrow { transform: translateY(2px); }
 

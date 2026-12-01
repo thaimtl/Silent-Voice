@@ -1,7 +1,7 @@
 # Silent Voice website
 
 The landing page, as plain HTML, CSS and JavaScript with no build step.
-All motion is drawn on `<canvas>` as pixel art in `js/hero.js` (the phone in the hero) and `js/site.js` (everything else).
+All motion is drawn on `<canvas>` as pixel art: `js/hero.js` for the phone in the hero, `js/art/*.js` for the other scenes, and `js/pixel.js` for the shared helpers and animation loop.
 
 Preview it locally:
 
