@@ -34,6 +34,35 @@
     rect(offX, 40, cols - 1 + offX, rows - 1, P.floor);
     rect(offX, 39, cols - 1 + offX, 39, P.base);
 
+    // Window behind the table: the Golden Gate over the bay.
+    const W0 = 4, W1 = 155, WT = 2, WB = 25, water = 21, deck = 16;
+    for (let y = WT; y <= WB; y++) for (let x = W0; x <= W1; x++) {
+      let c = bay(x, y) < (y - WT) / 26 ? '#dfe8f7' : '#eaf0fb';
+      const hillL = water - 1 - Math.max(0, 7 - Math.abs(x - 14) * 0.45), hillR = water - 1 - Math.max(0, 6 - Math.abs(x - 146) * 0.4);
+      if (y >= water) c = bay(x, y) < 0.3 ? '#b9c8e3' : '#c8d5ec';
+      else if ((x < 40 && y > hillL) || (x > 122 && y > hillR)) c = bay(x, y) < 0.35 ? '#a9b8a4' : '#b8c6b2';
+      set(x, y, c);
+    }
+    const GG = '#d4532f', GGd = '#b8452a', CAB = '#e8a58c', HANG = '#f1cdbf';
+    const T1 = 56, T2 = 104, TOP = 6;
+    for (const tx of [T1, T2]) {
+      for (let y = TOP; y <= water; y++) { set(tx - 1, y, GG); set(tx + 1, y, GGd); }
+      for (const y of [TOP + 1, TOP + 4, deck - 1]) set(tx, y, GG);
+    }
+    const cableY = (x) => {
+      if (x < T1) return TOP + 1 + (T1 - x) * 0.3;
+      if (x > T2) return TOP + 1 + (x - T2) * 0.3;
+      const u = (x - (T1 + T2) / 2) / ((T2 - T1) / 2);
+      return TOP + 1 + 7 * (1 - u * u);
+    };
+    for (let x = 28; x <= 132; x++) {
+      const cy = Math.round(cableY(x));
+      if (cy < deck) { set(x, cy, CAB); if (x % 4 === 0) for (let y = cy + 1; y < deck; y++) set(x, y, HANG); }
+    }
+    for (let x = 28; x <= 132; x++) set(x, deck, GGd);
+    rect(W0 - 1, WT - 1, W1 + 1, WT - 1, P.frame); rect(W0 - 1, WB + 1, W1 + 1, WB + 1, P.frame);
+    rect(W0 - 1, WT - 1, W0 - 1, WB + 1, P.frame); rect(W1 + 1, WT - 1, W1 + 1, WB + 1, P.frame);
+
     // A front-facing teammate seated behind the table.
     function person(cx, o) {
       const cy = 18, shade = (x, y, base, dark) => (x - cx > 1 && bay(x, y) < (x - cx - 1) / 6 ? dark : base);
@@ -53,7 +82,7 @@
       }
       if (o.cap) { rect(cx - 6, cy - 6, cx + 6, cy - 5, o.cap); rect(cx - 2, cy - 4, cx + 7, cy - 4, o.cap); }
       rect(cx - 3, cy - 2, cx - 2, cy - 2, o.hair); rect(cx + 2, cy - 2, cx + 3, cy - 2, o.hair);
-      if (o.glasses) { rect(cx - 4, cy - 1, cx - 1, cy + 1, P.ink); rect(cx + 1, cy - 1, cx + 4, cy + 1, P.ink); rect(cx - 3, cy, cx - 2, cy, o.skin); rect(cx + 2, cy, cx + 3, cy, o.skin); set(cx, cy - 1, P.ink); }
+      if (o.glasses) { const gc = o.glasses; rect(cx - 4, cy - 1, cx - 1, cy + 1, gc); rect(cx + 1, cy - 1, cx + 4, cy + 1, gc); rect(cx - 3, cy, cx - 2, cy, o.skin); rect(cx + 2, cy, cx + 3, cy, o.skinD); set(cx, cy - 1, gc); set(cx - 5, cy - 1, gc); set(cx + 5, cy - 1, gc); }
       const blink = (ms + o.seed) % 4100 < 130;
       if (blink) { rect(cx - 3, cy, cx - 2, cy, o.skinD); rect(cx + 2, cy, cx + 3, cy, o.skinD); }
       else { set(cx - 2, cy, P.ink); set(cx + 2, cy, P.ink); }
@@ -70,10 +99,10 @@
     };
 
     const team = [
-      { x: 44, skin: '#f0d9c8', skinD: '#e0c3ae', hair: '#1d1a19', shirt: '#5b6b5e', shirtD: '#4e5d51', lip: '#c98f80', seed: 300 },
-      { x: 68, skin: '#ecd6c6', skinD: '#dcc0ad', hair: '#2a2320', shirt: '#2f2f36', shirtD: '#26262c', lip: '#c98f80', talk: true, glasses: true, seed: 0 },
-      { x: 92, skin: '#e6c9b3', skinD: '#d4b19a', hair: '#1a1a1d', shirt: '#4a4f66', shirtD: '#3f4459', lip: '#b98273', cap: '#2a2a30', seed: 1500 },
-      { x: 116, skin: '#efd4c0', skinD: '#dfbda7', hair: '#2b2421', shirt: '#cfc6b8', shirtD: '#bdb4a6', lip: '#c98f80', seed: 2600 },
+      { x: 44, skin: '#f0d9c8', skinD: '#e0c3ae', hair: '#1d1a19', shirt: '#5b6b5e', shirtD: '#4e5d51', lip: '#c98f80', glasses: '#2a2a30', seed: 300 },
+      { x: 68, skin: '#ecd6c6', skinD: '#dcc0ad', hair: '#2a2320', shirt: '#2f2f36', shirtD: '#26262c', lip: '#c98f80', talk: true, glasses: '#2a2a30', seed: 0 },
+      { x: 92, skin: '#e6c9b3', skinD: '#d4b19a', hair: '#1a1a1d', shirt: '#4a4f66', shirtD: '#3f4459', lip: '#b98273', cap: '#2a2a30', glasses: '#6b4a2e', seed: 1500 },
+      { x: 116, skin: '#efd4c0', skinD: '#dfbda7', hair: '#2b2421', shirt: '#cfc6b8', shirtD: '#bdb4a6', lip: '#c98f80', glasses: '#4a4f66', seed: 2600 },
     ];
     team.forEach((m) => { person(m.x, { ...m, open, cheer: m.x === 116 && cheer }); laptop(m.x); });
 
