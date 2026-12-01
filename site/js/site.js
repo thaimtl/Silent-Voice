@@ -159,94 +159,113 @@
     }
   }));
 
-  // Vision scene: two pixel people facing each other, talking with no sound. Bubbles fill in as their lips move.
-  const SCRIPT = [
-    [0, 'Are you free tonight?'], [1, 'After seven, yes.'], [0, 'Dinner at the usual place?'], [1, 'Perfect. See you there.'],
-  ];
+  // Vision scene: an open-plan office. The middle worker takes a call by mouthing into their laptop camera,
+  // while the coworkers around them keep working undisturbed.
+  const LINES = ['Can we move the review to 3pm?', "I'll send the deck right after this.", 'Sounds good. Talk soon.'];
   const lines = (() => {
-    let t = 400;
-    return SCRIPT.map(([who, text]) => {
+    let t = 500;
+    return LINES.map((text) => {
       const words = text.split(' ').map((w) => { const d = 200 + w.length * 55, o = { w, a: t, b: t + d }; t += d + 70; return o; });
-      const line = { who, words, a: words[0].a, b: t, hold: t + 1300 };
-      t = line.hold + 300;
+      const line = { words, a: words[0].a, b: t, hold: t + 1500 };
+      t = line.hold + 500;
       return line;
     });
   })();
-  const SCENE_END = lines.at(-1).hold + 600;
+  const SCENE_END = lines.at(-1).hold + 700;
   document.querySelectorAll('canvas.scene').forEach((cv) => register(cv, () => grid(cv, cv.clientWidth < 600 ? 72 : 128), (g, ms) => {
     const { cols, rows, ctx } = g;
     const t = ms % SCENE_END;
-    const ink = css('--ink'), hot = css('--accent'), cool = css('--cool'), hair = '#2a2a30', skin = '#d3d4d9', shirt = ['#b8b9bf', '#d6d6da'];
+    const C = { ink: css('--ink'), hot: css('--accent'), cool: css('--cool'), hair: '#2a2a30', skin: '#d3d4d9', shirt: '#b8b9bf', shirt2: '#d6d6da', desk: '#9a9ca3', screen: '#3a3a42' };
+    const narrow = cols < 100, u = rows / 36, R = (v) => Math.round(v * u);
+    const deskY = Math.round(rows * 0.8);
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if ((x + y) % 2 === 0) dot(g, x, y, '#d6d7db', 1);
-    const speaking = (who) => {
-      const l = lines.find((l) => l.who === who && t >= l.a && t < l.b);
-      const w = l && l.words.find((w) => t >= w.a && t < w.b);
-      return w ? Math.sin(Math.PI * (t - w.a) / (w.b - w.a)) > 0.35 : false;
-    };
-    const narrow = cols < 100, unit = rows / (narrow ? 50 : 38), cy = Math.round(rows * 0.52);
-    const heads = [{ cx: Math.round(cols * (narrow ? 0.24 : 0.32)), dir: 1 }, { cx: Math.round(cols * (narrow ? 0.76 : 0.68)), dir: -1 }];
-    heads.forEach(({ cx, dir }, who) => {
-      const open = speaking(who);
-      const R = (v) => Math.round(v * unit);
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const dx = (x - cx) * dir, dy = y - cy;
+    const cur = lines.find((l) => t >= l.a && t < l.hold);
+    const word = cur && cur.words.find((w) => t >= w.a && t < w.b);
+    const open = !!word && Math.sin(Math.PI * (t - word.a) / (word.b - word.a)) > 0.35;
+
+    // A front-facing person: head, hair, eyes, lips, neck, torso down to the desk.
+    function person(cx, cy, k, o) {
+      const S = (v) => Math.round(v * u * k);
+      for (let y = 0; y < deskY; y++) for (let x = 0; x < cols; x++) {
+        const dx = x - cx, dy = y - cy;
         let c = null;
-        const inHead = (dx / R(8.5)) ** 2 + (dy / R(10.5)) ** 2 <= 1;
-        if (inHead) c = skin;
-        if (inHead && (dy < -R(4) || (dx < -R(1) && dy < R(5)))) c = hair;
-        if (dx >= R(8) && dx <= R(9.5) && dy >= -R(1) && dy <= R(1.2)) c = skin;
-        if (dx >= R(4) && dx < R(4) + Math.max(1, R(1.2)) && dy === -R(2)) c = ink;
-        if (dx >= R(5) && dx <= R(8)) {
-          const top = R(4), lip = Math.max(1, R(1));
-          if (dy >= top && dy < top + lip) c = hot;
-          if (open) {
-            if (dy >= top + lip && dy < top + 2 * lip && dx >= R(6)) c = ink;
-            if (dy >= top + 2 * lip && dy < top + 3 * lip) c = hot;
-          } else if (dy >= top + lip && dy < top + 2 * lip) c = hot;
+        const inHead = (dx / S(6.5)) ** 2 + (dy / S(8)) ** 2 <= 1;
+        if (inHead) c = C.skin;
+        if (inHead && (dy < -S(3.5) || (Math.abs(dx) > S(5) && dy < S(1)))) c = C.hair;
+        if (dy === -S(1) && Math.abs(Math.abs(dx) - S(2.5)) < 0.5) c = C.ink;
+        if (o.lips) {
+          const top = S(3.5), lip = Math.max(1, S(1)), half = S(2.2);
+          if (Math.abs(dx) <= half) {
+            if (dy >= top && dy < top + lip) c = C.hot;
+            if (o.open) {
+              if (dy >= top + lip && dy < top + 2 * lip && Math.abs(dx) < half) c = C.ink;
+              if (dy >= top + 2 * lip && dy < top + 3 * lip) c = C.hot;
+            } else if (dy >= top + lip && dy < top + 2 * lip) c = C.hot;
+          }
+        } else if (dy === S(4) && Math.abs(dx) <= S(1.5)) c = '#a5a6ad';
+        if (Math.abs(dx) <= S(2) && dy > S(7.5) && dy <= S(9.5)) c = C.skin;
+        if (dy > S(9.5) && Math.abs(dx) <= Math.min(S(9), S(3) + (dy - S(9.5)) * 1.6)) c = o.shirt;
+        if (o.phones) {
+          if (dy === -S(8.6) && Math.abs(dx) <= S(5)) c = C.ink;
+          if (Math.abs(Math.abs(dx) - S(6.8)) <= S(0.8) && Math.abs(dy) <= S(1.6)) c = C.ink;
+          if (Math.abs(Math.abs(dx) - S(6.1)) < 0.6 && dy < -S(1.6) && dy > -S(8.6)) c = C.ink;
         }
-        if (Math.abs(dx + R(1)) <= R(3) && dy > R(9) && dy <= R(13)) c = skin;
-        if (dy > R(13) && dy <= R(22) && Math.abs(dx + R(1)) <= R(11) - Math.max(0, R(16) - dy) * 0.9) c = shirt[who];
         if (c) px(g, x, y, c, 1, 0.86);
       }
-    });
-    // Speech bubble for the current line.
-    const cur = lines.find((l) => t >= l.a && t < l.hold);
+    }
+    // Monitor seen from behind, standing on the desk.
+    function monitor(cx, k) {
+      const S = (v) => Math.round(v * u * k), w = S(8), h = S(7), top = deskY - S(2.5) - h;
+      for (let y = top; y < top + h; y++) for (let x = cx - w; x <= cx + w; x++) px(g, x, y, C.screen, 1, 0.86);
+      for (let y = top + h; y < deskY; y++) px(g, cx, y, C.screen, 1, 0.86);
+    }
+
+    const mainX = Math.round(cols / 2), mainY = Math.round(rows * 0.44);
+    const side = narrow ? [0.12, 0.88] : [0.2, 0.8];
+    const k2 = narrow ? 0.8 : 0.9;
+    person(Math.round(cols * side[0]), Math.round(rows * 0.42), k2, { shirt: C.shirt2, phones: true });
+    person(Math.round(cols * side[1]), Math.round(rows * 0.42), k2, { shirt: C.shirt2 });
+    monitor(Math.round(cols * side[0]), k2);
+    monitor(Math.round(cols * side[1]), k2);
+    person(mainX, mainY, 1, { shirt: C.shirt, lips: true, open });
+
+    // Laptop seen from behind, its camera reading the main person's lips.
+    const lw = R(7), lh = R(6), lt = deskY - lh;
+    for (let y = lt; y < deskY; y++) for (let x = mainX - lw; x <= mainX + lw; x++) {
+      const edge = y === lt || x === mainX - lw || x === mainX + lw;
+      px(g, x, y, edge ? C.ink : C.screen, 1, 0.86);
+    }
+    px(g, mainX, lt + Math.round(lh / 2), '#8e9098', 1, 0.86);
+    if (cur && (open || Math.floor(ms / 200) % 2)) {
+      const lipY = mainY + R(3.5);
+      for (let y = lt - 1; y > lipY + R(2.5); y -= 2) px(g, mainX, y, C.cool, 0.85, 0.5);
+    }
+    // Desk line across the room.
+    for (let x = 0; x < cols; x++) { px(g, x, deskY, C.desk, 1, 0.86); if (x % 24 === 6) for (let y = deskY + 1; y < rows; y++) px(g, x, y, C.desk, 1, 0.86); }
+
+    // Quiet zone sign on the wall.
+    const fs = Math.max(11, Math.round(g.cell * (narrow ? 2.4 : 2)));
+    ctx.font = `500 ${fs}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
+    const sign = 'Quiet zone', sw = Math.ceil(ctx.measureText(sign).width / g.cell) + 4, sx = narrow ? 1 : 3, sy = 1;
+    for (let y = sy; y < sy + 5; y++) for (let x = sx; x < sx + sw; x++) px(g, x, y, y === sy || y === sy + 4 || x === sx || x === sx + sw - 1 ? C.desk : '#ffffff', 1, 1);
+    ctx.fillStyle = C.ink; ctx.fillText(sign, g.ox + (sx + 2) * g.cell, g.oy + (sy + 2.5) * g.cell);
+
+    // What the person on the other end of the call hears.
     if (cur) {
       const shown = cur.words.filter((w) => t >= w.a).map((w) => w.w).join(' ');
-      const fs = Math.max(11, Math.round(g.cell * (cols < 100 ? 2.6 : 2.2)));
-      ctx.font = `500 ${fs}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
+      const bf = Math.max(11, Math.round(g.cell * (narrow ? 2.6 : 2.2)));
+      ctx.font = `500 ${bf}px Geist, system-ui, sans-serif`;
       const full = ctx.measureText(cur.words.map((w) => w.w).join(' ')).width;
-      const wCells = Math.ceil(full / g.cell) + 4, hCells = Math.ceil(fs / g.cell) + 3;
-      const { cx, dir } = heads[cur.who];
-      const bx = dir > 0 ? Math.min(cx + 4, cols - wCells - 1) : Math.max(1, cx - 4 - wCells), by = Math.max(1, cy - Math.round(unit * 10.5) - hCells - 3);
-      for (let y = by; y < by + hCells; y++) for (let x = bx; x < bx + wCells; x++) {
-        const edge = y === by || y === by + hCells - 1 || x === bx || x === bx + wCells - 1;
-        const corner = (y === by || y === by + hCells - 1) && (x === bx || x === bx + wCells - 1);
-        if (!corner) px(g, x, y, edge ? ink : '#ffffff', 1, 1);
+      const wC = Math.min(cols - 2, Math.ceil(full / g.cell) + 4), hC = Math.ceil(bf / g.cell) + 3;
+      const bx = Math.max(1, Math.min(cols - wC - 1, mainX + R(5))), by0 = Math.max(1, mainY - R(8) - hC - 1), by = bx < sx + sw + 1 && by0 < sy + 6 ? sy + 6 : by0;
+      for (let y = by; y < by + hC; y++) for (let x = bx; x < bx + wC; x++) {
+        const edge = y === by || y === by + hC - 1 || x === bx || x === bx + wC - 1;
+        const corner = (y === by || y === by + hC - 1) && (x === bx || x === bx + wC - 1);
+        if (!corner) px(g, x, y, edge ? C.ink : '#ffffff', 1, 1);
       }
-      const tx = dir > 0 ? bx + 2 : bx + wCells - 3;
-      for (let k = 0; k < 2; k++) px(g, tx + (dir > 0 ? -k : k), by + hCells + k, ink, 1, 1);
-      ctx.fillStyle = ink;
-      ctx.fillText(shown, g.ox + (bx + 2) * g.cell, g.oy + (by + hCells / 2) * g.cell);
-    }
-    // A phone held up by whoever is speaking. Its camera dot scans the lips.
-    const talker = lines.find((l) => t >= l.a && t < l.hold);
-    if (talker) {
-      const { cx, dir } = heads[talker.who];
-      const R = (v) => Math.round(v * unit);
-      const pw = Math.max(4, R(5)), ph = Math.max(8, R(10));
-      const px0 = cx + dir * R(15) - (dir > 0 ? 0 : pw), py0 = cy + R(2);
-      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
-        const edge = x === 0 || y === 0 || x === pw - 1 || y === ph - 1;
-        px(g, px0 + x, py0 + y, edge ? ink : '#3a3a42', 1, 0.86);
-      }
-      const camX = dir > 0 ? px0 : px0 + pw - 1;
-      px(g, camX, py0 + 1, cool, 1, 0.86);
-      if (speaking(talker.who) || Math.floor(ms / 180) % 2) {
-        const lipX = cx + dir * R(8), lipY = cy + R(5);
-        const steps = Math.abs(camX - lipX);
-        for (let k = 1; k < steps; k += 2) px(g, camX - dir * k, Math.round(py0 + 1 + (lipY - py0 - 1) * k / steps), cool, 0.8, 0.5);
-      }
+      for (let i = 0; i < 2; i++) px(g, bx + 2 - i, by + hC + i, C.ink, 1, 1);
+      ctx.fillStyle = C.ink;
+      ctx.fillText(shown, g.ox + (bx + 2) * g.cell, g.oy + (by + hC / 2) * g.cell);
     }
   }));
 
