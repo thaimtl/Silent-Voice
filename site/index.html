@@ -233,12 +233,15 @@
       <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
       <p>Four McGill students fine-tuned a lip reader and cloned a teammate's voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
     </header>
-    <div class="stats" role="list">
-      <div role="listitem"><strong>2nd overall</strong><span>of 650+ projects at Cal Hacks 13.0</span></div>
-      <div role="listitem"><strong>2 features</strong><span>CTV News and McGill Reporter</span></div>
-    </div>
+    <figure class="hack-wrap">
+      <canvas class="hack" aria-hidden="true"></canvas>
+    </figure>
     <div class="poc-links">
-      <a class="btn light" href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Read the write-up on Devpost <span aria-hidden="true">&nearr;</span></a>
+      <div class="poc-stat">
+        <strong>2nd overall</strong>
+        <span>of 650+ projects at Cal Hacks 13.0</span>
+        <a class="btn light" href="https://devpost.com/software/silent-voice-s1f74p" target="_blank" rel="noopener">Read the write-up on Devpost <span aria-hidden="true">&nearr;</span></a>
+      </div>
       <ul class="rows">
         <li><a href="https://github.com/thaimtl/Silent-Voice" target="_blank" rel="noopener"><span class="r-k">Open source</span><span class="r-t">The full prototype on GitHub</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
         <li><a href="https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/" target="_blank" rel="noopener"><span class="r-k">CTV News</span><span class="r-t">McGill students' project aims to give cancer patients their voice back</span><span class="arrow" aria-hidden="true">&nearr;</span></a></li>
@@ -339,10 +342,9 @@
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 10 10">
-    <rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="2" height="1" fill="currentColor"/><rect x="6" y="2" width="2" height="1" fill="currentColor"/><rect x="4" y="3" width="2" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="1" fill="currentColor"/>
-    <rect x="1" y="5" width="8" height="1" fill="currentColor" opacity=".35"/>
-    <rect x="1" y="6" width="1" height="1" fill="currentColor"/><rect x="8" y="6" width="1" height="1" fill="currentColor"/><rect x="2" y="7" width="6" height="1" fill="currentColor"/>
+  <symbol id="mark" viewBox="0 0 12 12">
+    <g fill="currentColor"><rect x="2" y="3" width="3" height="1"/><rect x="7" y="3" width="3" height="1"/><rect x="1" y="4" width="10" height="1"/><rect x="0" y="5" width="12" height="1"/>
+      <rect x="0" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="2"/><rect x="4" y="7" width="1" height="3"/><rect x="7" y="7" width="1" height="3"/><rect x="9" y="7" width="1" height="2"/><rect x="11" y="7" width="1" height="1"/></g>
   </symbol>
 </svg>
 
@@ -353,6 +355,7 @@
 <script src="js/art/scene.js" defer></script>
 <script src="js/art/pipeline.js" defer></script>
 <script src="js/art/status.js" defer></script>
+<script src="js/art/hackathon.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>
