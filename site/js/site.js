@@ -1,10 +1,9 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Waitlist. Set data-endpoint on <body> to a form service URL (Formspree, Loops) to store signups.
-  // ponytail: without an endpoint the form falls back to a prefilled email, so no signup is silently lost.
-  const endpoint = document.body.dataset.endpoint;
-  const contact = document.body.dataset.contact;
+  // Waitlist: both forms insert into the Supabase `waitlist` table with the public key.
+  // Row-level security lets the public add rows but never read them (supabase/migrations).
+  const { supabaseUrl, supabaseKey } = document.body.dataset;
   document.querySelectorAll('[data-waitlist]').forEach((form) => {
     const status = form.parentElement.querySelector('[data-status]');
     const btn = form.querySelector('button');
@@ -12,25 +11,31 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      if (!endpoint) {
-        const body = `Please add me to the Silent Voice early access list.\n\nEmail: ${data.get('email')}\nI am: ${data.get('who') || 'not specified'}`;
-        say(`Opening your email app. If nothing opens, email ${contact}.`, true);
-        location.href = `mailto:${contact}?subject=${encodeURIComponent('Silent Voice early access')}&body=${encodeURIComponent(body)}`;
-        return;
-      }
+      if (data.get('_gotcha')) { form.reset(); say("You're on the list. We'll be in touch.", true); return; }
       btn.disabled = true;
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const res = await fetch(`${supabaseUrl}/rest/v1/waitlist`, {
+          method: 'POST',
+          headers: { apikey: supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ email: String(data.get('email')).trim(), who: data.get('who') || null, source: data.get('source') }),
+        });
+        if (res.status === 409) { form.reset(); say("You're already on the list. We'll be in touch.", true); return; }
         if (!res.ok) throw new Error(res.status);
         form.reset();
         say("You're on the list. We'll be in touch.", true);
       } catch {
-        say(`Something went wrong. Email ${contact} and we'll add you.`, false);
+        say('Something went wrong. Please try again in a moment.', false);
       } finally {
         btn.disabled = false;
       }
     });
   });
+
+  // "For investors" links jump to the form with Investor selected.
+  document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => {
+    const r = document.querySelector(`input[name="who"][value="${a.dataset.pick}"]`);
+    if (r) { r.checked = true; setTimeout(() => document.getElementById('email-cta')?.focus({ preventScroll: true }), 400); }
+  }));
 
   // Reveal blocks as they scroll in.
   if (!reduce && 'IntersectionObserver' in window) {
