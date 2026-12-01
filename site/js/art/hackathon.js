@@ -1,40 +1,47 @@
 (() => {
   const { reduce, css, grid, px, register, bay } = Pixel;
 
-  // Proof of concept: hour 35 at Cal Hacks. Four teammates at one table. One mouths silently,
-  // the camera tracks their lips, and the phone on the table speaks the words in their own voice.
-  const LINES = ['Hi, can you hear me okay?', "I'd love a coffee, thanks.", "Yes, it's really my voice."];
+  // Proof of concept: hour 35 at Cal Hacks. Four students at one table. The asker talks out loud,
+  // Austin answers silently, the camera tracks his lips, and the phone speaks his words in his own voice.
+  const DIALOGUE = [
+    ['ask', 'Hey Austin, how do you feel about this hackathon?'],
+    ['austin', 'Honestly? Best weekend of my life.'],
+    ['ask', 'Wait, is that really your voice?'],
+    ['austin', "Yep. I didn't make a sound."],
+  ];
   const lines = (() => {
     let t = 600;
-    return LINES.map((text) => {
+    return DIALOGUE.map(([who, text]) => {
       const words = text.split(' ').map((w) => { const d = 200 + w.length * 55, o = { w, a: t, b: t + d }; t += d + 70; return o; });
-      const line = { words, a: words[0].a, b: t, hold: t + 1600 };
-      t = line.hold + 500;
+      const line = { who, words, a: words[0].a, b: t, hold: t + (who === 'ask' ? 1100 : 1700) };
+      t = line.hold + 450;
       return line;
     });
   })();
   const END = lines.at(-1).hold + 600;
 
-  // Heads are 13 wide, centre column 6, top row at cy - 8, eyes on row 8.
-  // H hair, h hair light, K hat, k hat fold, S skin, s skin shade, B brow (the glasses frame stands in), E eye, N nose, M mouth.
+  // Heads, centre column 6, top row at cy - 8, eyes on row 8. Rows may run past column 12 (the asker's brim).
+  // H hair, h hair light, K hat, k hat strap or band, R brim, S skin, s skin shade, B brow (the glasses frame stands in),
+  // E eye, N nose, M mouth.
   const HEADS = {
-    crop: [
-      '.............',
-      '...HhHhHhH...',
-      '..HHHHHHHHH..',
-      '.HHHHHHHHHHH.',
-      '.HHHHHHHHHHH.',
-      '.HSSSSSSSSSH.',
-      '.SSBBSSSBBSs.',
-      'SSSSSSSSSSSsS',
-      'SSSSESSSESSsS',
-      '.SSSSSSSSSSs.',
-      '.SSSSSNSSSSs.',
-      '..SSSSSSSSs..',
-      '..SSSMMMSSs..',
-      '...SSSSSSs...',
-      '....sSSSs....',
-      '.....sss.....',
+    // Forward cap, head turned toward Austin on his right.
+    turn: [
+      '...KKKKKK......',
+      '..KKKKKKKKK....',
+      '.KKKKKKKKKKK...',
+      '.KKKKKKKKKKK...',
+      '.HkkkkkkkkkRRRR',
+      '.HHsssssssss...',
+      '.HHSSSSSSSSSS..',
+      '.HSSSSSSSSSSS..',
+      '.SsSSSESSSESS..',
+      '.SsSSSSSSSSSS..',
+      '..sSSSSSSSSSSN.',
+      '..sSSSSSSSSSS..',
+      '...sSSSSMMMS...',
+      '....sSSSSSS....',
+      '.....sSSSS.....',
+      '....sss........',
     ],
     part: [
       '....hhhHH....',
@@ -43,24 +50,6 @@
       '.HHHHHHHHHHH.',
       '.HHSSSSSHHHH.',
       '.HSSSSSSSSHH.',
-      '.SSBBSSSBBSs.',
-      'SSSSSSSSSSSsS',
-      'SSSSESSSESSsS',
-      '.SSSSSSSSSSs.',
-      '.SSSSSNSSSSs.',
-      '..SSSSSSSSs..',
-      '..SSSMMMSSs..',
-      '...SSSSSSs...',
-      '....sSSSs....',
-      '.....sss.....',
-    ],
-    beanie: [
-      '....KKKKK....',
-      '..KKKKKKKKK..',
-      '.KKKKKKKKKKK.',
-      '.KKKKKKKKKKK.',
-      '.kkkkkkkkkkk.',
-      '.HSSSSSSSSSH.',
       '.SSBBSSSBBSs.',
       'SSSSSSSSSSSsS',
       'SSSSESSSESSsS',
@@ -92,20 +81,41 @@
       '.HH.......HH.',
       '.HH.......HH.',
     ],
+    // Snapback worn backwards: the opening and strap face us.
+    snap: [
+      '......K......',
+      '...KKKKKKK...',
+      '..KKKKKKKKK..',
+      '.KKKKHHHKKKK.',
+      '.KKKkkkkkKKK.',
+      '.HSSSSSSSSSH.',
+      '.SSBBSSSBBSs.',
+      'SSSSSSSSSSSsS',
+      'SSSSESSSESSsS',
+      '.SSSSSSSSSSs.',
+      '.SSSSSNSSSSs.',
+      '..SSSSSSSSs..',
+      '..SSSMMMSSs..',
+      '...SSSSSSs...',
+      '....sSSSs....',
+      '.....sss.....',
+    ],
   };
   const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
   const mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
+  const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
   document.querySelectorAll('canvas.hack').forEach((cv) => register(cv, () => grid(cv, cv.clientWidth < 600 ? 84 : 160, 44), (g, ms) => {
     const { cols, rows, ctx } = g;
-    const narrow = cols < 160, offX = narrow ? 38 : 0;
-    const t = reduce ? lines[0].b + 300 : ms % END;
+    const narrow = cols < 160, offX = narrow ? 38 : 0, dpr = Math.min(devicePixelRatio || 1, 2);
+    const t = reduce ? lines[1].b + 300 : ms % END;
     const P = {
       ink: '#2a2a30', hot: css('--accent'), amber: css('--accent-2'), cool: css('--cool'), white: '#ffffff',
       frame: '#d4d5da', sill: '#c4c5cb', sky1: '#eef3fc', sky2: '#e6edfa', water: '#cbd7ee', waterL: '#dde6f6', waterD: '#bccbe6',
       hillFar: '#c6d1c3', hill: '#acbca8', hillD: '#9cad98',
       desk: '#e4e5e9', deskEdge: '#c6c7cd', leg: '#c4c5cb', floor: '#ececef', base: '#dcdde1',
-      lap: '#d6d7dc', lapEdge: '#b3b5bc', chair: '#4a4b53', chairLeg: '#9a9ba3', shoe: '#2f3036',
+      silver: '#d9dadf', silverL: '#eef0f3', grey: '#8e9098', greyL: '#a4a6ad', lapBase: '#b9bbc2',
+      chair: '#4a4b53', chairLeg: '#9a9ba3', shoe: '#2f3036', string: '#eceef1',
       gg: '#c8472b', ggD: '#a83b25', ggL: '#d9694c',
     };
     const buf = new Array(cols * rows);
@@ -116,7 +126,7 @@
     const word = cur && cur.words.find((w) => t >= w.a && t < w.b);
     let level = cur ? 0 : -1;
     if (word) { const s = Math.sin(Math.PI * (t - word.a) / (word.b - word.a)); level = s > 0.75 && word.w.length > 3 ? 2 : s > 0.3 ? 1 : 0; }
-    const cheer = !reduce && cur && t > cur.b && t < cur.b + 900;
+    const asking = cur?.who === 'ask', answering = cur?.who === 'austin';
 
     rect(offX, 40, cols - 1 + offX, rows - 1, P.floor);
     rect(offX, 39, cols - 1 + offX, 39, P.base);
@@ -160,7 +170,7 @@
     rect(W0 - 1, WT - 1, W1 + 1, WT - 1, P.frame); rect(W0 - 1, WT - 1, W0 - 1, WB, P.frame); rect(W1 + 1, WT - 1, W1 + 1, WB, P.frame);
     rect(W0 - 2, WB + 1, W1 + 2, WB + 1, P.sill);
 
-    // A front-facing teammate seated behind the table.
+    // Students seated behind the table.
     const blink = (seed) => (ms + seed) % 4100 < 130;
     function under(cx, o) {
       rect(cx - 6, 37, cx + 6, 37, P.chair);
@@ -175,82 +185,113 @@
         const k = y - top, hw = [5, 8, 9][k] ?? 10;
         for (let x = cx - hw; x <= cx + hw; x++) set(x, y, Math.abs(x - cx) >= 8 && k >= 2 ? o.shirtD : o.shirt);
       }
-      if (o.collar) { rect(cx - 2, top, cx + 2, top, o.collar); set(cx, top, o.skinD); set(cx - 1, top + 1, o.collar); set(cx + 1, top + 1, o.collar); }
-      if (o.cheer) for (const s of [-1, 1]) { rect(Math.min(cx + 8 * s, cx + 10 * s), cy - 3, Math.max(cx + 8 * s, cx + 10 * s), top + 2, o.shirtD); rect(Math.min(cx + 8 * s, cx + 10 * s), cy - 6, Math.max(cx + 8 * s, cx + 10 * s), cy - 4, o.skin); }
-      const spr = HEADS[o.head], map = { H: o.hair, h: o.hairL, K: o.hat, k: o.hatD, S: o.skin, s: o.skinD, B: o.skin, N: o.skinD, M: o.lip, E: blink(o.seed) ? o.skinD : P.ink };
-      for (let r = 0; r < spr.length; r++) for (let c = 0; c < 13; c++) { const ch = spr[r][c]; if (ch !== '.') set(cx - 6 + c, cy - 8 + r, map[ch]); }
+      // Hoodie: the hood bunches behind the neck, drawstrings hang down the chest.
+      if (o.hood) {
+        rect(cx - 5, top - 1, cx - 2, top - 1, o.shirtD); rect(cx + 2, top - 1, cx + 5, top - 1, o.shirtD);
+        rect(cx - 6, top, cx + 6, top, o.shirtD); rect(cx - 1, top, cx + 1, top, o.shirt);
+        for (const s of [-1, 1]) { rect(cx + s, top + 1, cx + s, top + 2, P.string); }
+      }
+      const spr = HEADS[o.head], map = { H: o.hair, h: o.hairL, K: o.hat, k: o.hatD, R: o.brim, S: o.skin, s: o.skinD, B: o.skin, N: o.skinD, M: o.lip, E: blink(o.seed) ? o.skinD : P.ink };
+      for (let r = 0; r < spr.length; r++) for (let c = 0; c < spr[r].length; c++) { const ch = spr[r][c]; if (ch !== '.') set(cx - 6 + c, cy - 8 + r, map[ch]); }
       // Thin frames: a rim around each eye, a bridge, temples back to the ears.
       const gc = o.glasses, lo = o.browline ? mix(o.skin, gc, 0.35) : mix(gc, o.skin, 0.35), lens = mix(o.skin, '#ffffff', 0.45), ey = cy;
-      for (const s of [-1, 1]) {
-        const ex = cx + 2 * s;
+      const [e0, e1] = o.turn ? [0, 4] : [-2, 2];
+      for (const e of [e0, e1]) {
+        const ex = cx + e;
         rect(ex - 1, ey - 1, ex + 1, ey - 1, gc);
         set(ex - 1, ey, lens); set(ex + 1, ey, lens);
         rect(ex - 1, ey + 1, ex + 1, ey + 1, lo);
-        set(cx + 4 * s, ey, gc); set(cx + 5 * s, ey - 1, gc);
       }
-      set(cx, ey - 1, gc);
-      const my = cy + 4;
-      if (o.cheer) { rect(cx - 2, my - 1, cx + 2, my - 1, o.lip); rect(cx - 1, my, cx + 1, my, P.ink); }
-      else if (o.talk && level === 1) { set(cx - 1, my, P.hot); set(cx, my, P.ink); set(cx + 1, my, P.hot); set(cx, my + 1, P.hot); }
-      else if (o.talk && level === 2) { rect(cx - 1, my - 1, cx + 1, my - 1, P.hot); rect(cx - 1, my, cx + 1, my, P.ink); rect(cx - 1, my + 1, cx + 1, my + 1, P.hot); }
-      else if (o.talk && cur) rect(cx - 1, my, cx + 1, my, P.hot);
+      set(cx + e0 - 2, ey, gc); set(cx + e1 + 2, ey, gc); set(cx + (e0 + e1) / 2, ey - 1, gc);
+      if (o.turn) rect(cx - 4, ey - 1, cx - 3, ey - 1, gc);
+      else { set(cx - 5, ey - 1, gc); set(cx + 5, ey - 1, gc); }
+      // Mouth: Austin mouths in coral, the asker talks out loud with an ink opening.
+      const mx = cx + (o.turn ? 3 : 0), my = cy + 4, lv = o.speaking ? level : -1, open = o.silent ? P.hot : o.lip;
+      if (lv === 1) { set(mx - 1, my, open); set(mx, my, P.ink); set(mx + 1, my, open); set(mx, my + 1, open); }
+      else if (lv === 2) { rect(mx - 1, my - 1, mx + 1, my - 1, open); rect(mx - 1, my, mx + 1, my, P.ink); rect(mx - 1, my + 1, mx + 1, my + 1, open); }
+      else if (lv === 0 && o.silent) rect(mx - 1, my, mx + 1, my, P.hot);
     }
-    const laptop = (cx) => {
-      rect(cx - 7, 27, cx + 7, 33, P.lap);
-      rect(cx - 7, 27, cx + 7, 27, P.lapEdge); rect(cx - 7, 28, cx - 7, 33, P.lapEdge); rect(cx + 7, 28, cx + 7, 33, P.lapEdge);
-      rect(cx - 1, 30, cx + 1, 31, P.white);
-      rect(cx - 9, 34, cx + 9, 34, P.lapEdge);
+    // Laptop lid seen from behind, with its base on the table.
+    const laptop = (cx, mac) => {
+      const body = mac ? P.silver : P.grey, rim = mac ? P.silverL : P.greyL;
+      rect(cx - 7, 28, cx + 7, 33, body);
+      rect(cx - 7, 28, cx + 7, 28, rim); rect(cx - 7, 29, cx - 7, 33, rim); rect(cx + 7, 29, cx + 7, 33, rim);
+      if (mac) { set(cx, 30, P.silverL); set(cx - 1, 31, P.silverL); set(cx + 1, 31, P.silverL); set(cx, 32, P.silverL); }
+      else set(cx, 30, P.greyL);
+      rect(cx - 9, 34, cx + 9, 34, P.lapBase);
+    };
+    // Typing: hands at the keyboard on both sides of the lid, lifting at their own rhythm, with pauses.
+    const typeHands = (cx, o, every, seed) => {
+      const k = Math.floor((ms + seed) / every), busy = !reduce && (ms + seed) % 5600 < 4000;
+      const lift = busy ? (hash(k + seed) < 0.5 ? -1 : 1) : 0;
+      for (const s of [-1, 1]) {
+        const y = lift === s ? 32 : 33;
+        set(cx + 8 * s, y, o.skinD); set(cx + 7 * s, y, o.skin);
+        if (y === 32) set(cx + 7 * s, 33, P.silver);
+      }
     };
 
     const xs = narrow ? [45, 68, 92, 115] : [44, 68, 92, 116];
-    const team = [
-      { head: 'crop', skin: '#f0d9c8', skinD: '#e0c3ae', hair: '#1d1a19', hairL: '#3a3433', shirt: '#6f8073', shirtD: '#5f6f63', lip: '#c98f80', pants: '#3f4150', glasses: '#3a3b42', seed: 300 },
-      { head: 'part', skin: '#ecd6c6', skinD: '#dcc0ad', hair: '#3a2c25', hairL: '#5a463b', shirt: '#4b4f5c', shirtD: '#3f424d', collar: '#ffffff', lip: '#c98f80', pants: '#2f3240', glasses: '#2a2a30', browline: true, talk: true, seed: 0 },
-      { head: 'beanie', skin: '#d9b496', skinD: '#c49d80', hair: '#2b2321', hat: '#8fa3c8', hatD: '#7a8fb6', shirt: '#2f3036', shirtD: '#26272c', lip: '#a87866', pants: '#5b6478', glasses: '#7a5236', seed: 1500 },
-      { head: 'long', skin: '#efd4c0', skinD: '#dfbda7', hair: '#6b3f2a', hairL: '#87543a', shirt: '#cfc6b8', shirtD: '#bdb4a6', lip: '#c98f80', pants: '#3f4150', glasses: '#8b8c95', seed: 2600 },
-    ];
-    team.forEach((m, i) => under(xs[i], m));
-    team.forEach((m, i) => person(xs[i], { ...m, cheer: i === 3 && cheer }));
+    const [A, S, T, U] = xs;
+    const asker = { head: 'turn', turn: true, skin: '#d9b496', skinD: '#c49d80', hair: '#211d1e', hat: '#3f4a6b', hatD: '#343d5a', brim: '#2c3450', shirt: '#b7bac3', shirtD: '#a3a6b0', lip: '#a87866', pants: '#3f4150', glasses: '#2a2a30', speaking: asking, seed: 300 };
+    const austin = { head: 'part', skin: '#ecd6c6', skinD: '#dcc0ad', hair: '#3a2c25', hairL: '#5a463b', shirt: '#6a7894', shirtD: '#5a6884', hood: true, lip: '#c98f80', pants: '#2f3240', glasses: '#2a2a30', browline: true, silent: answering, speaking: answering, seed: 0 };
+    const typer1 = { head: 'long', skin: '#efd4c0', skinD: '#dfbda7', hair: '#6b3f2a', hairL: '#87543a', shirt: '#7f9483', shirtD: '#6f8473', hood: true, lip: '#c98f80', pants: '#3f4150', glasses: '#8b8c95', seed: 2600 };
+    const typer2 = { head: 'snap', skin: '#8d6450', skinD: '#77513f', hair: '#211d1e', hat: '#8fa3c8', hatD: '#d6d7dc', shirt: '#e8c48c', shirtD: '#d8b077', lip: '#6d4a3c', pants: '#5b6478', glasses: '#c9cad0', seed: 1500 };
+    [[A, asker], [S, austin], [T, typer1], [U, typer2]].forEach(([x, o]) => under(x, o));
+    [[A, asker], [S, austin], [T, typer1], [U, typer2]].forEach(([x, o]) => person(x, o));
 
     // Table, laptops, the phone on the call, a pizza box and cans.
     rect(20, 34, 140, 35, P.desk); rect(20, 36, 140, 36, P.deskEdge);
     rect(24, 37, 25, 42, P.leg); rect(135, 37, 136, 42, P.leg);
-    xs.forEach(laptop);
-    rect(77, 35, 83, 35, '#2f3036'); rect(78, 34, 82, 34, cur ? '#4a5a8c' : '#3a3b42'); if (cur) set(80, 34, P.hot);
-    rect(22, 32, 34, 33, '#dcc099'); rect(22, 31, 34, 31, '#c9a77f'); rect(22, 33, 34, 33, '#cdb08a');
-    rect(23, 29, 33, 30, '#e3c9a4'); rect(23, 29, 33, 29, '#cfae86');
+    // The asker has no laptop: forearms rest on the table, one hand lifts as he talks.
+    const gesture = asking && level > 0;
+    for (const s of [-1, 1]) rect(Math.min(A + 5 * s, A + 9 * s), 33, Math.max(A + 5 * s, A + 9 * s), 33, asker.shirtD);
+    set(A - 4, 33, asker.skin); set(A - 3, 33, asker.skinD);
+    if (gesture) { rect(A + 5, 32, A + 6, 32, asker.shirtD); set(A + 4, 31, asker.skin); set(A + 5, 31, asker.skinD); }
+    else { set(A + 4, 33, asker.skin); set(A + 3, 33, asker.skinD); }
+    laptop(S, false); laptop(T, true); laptop(U, true);
+    typeHands(T, typer1, 130, 2600); typeHands(U, typer2, 190, 1500);
+    rect(77, 35, 83, 35, '#2f3036'); rect(78, 34, 82, 34, answering ? '#4a5a8c' : '#3a3b42'); if (answering) set(80, 34, P.hot);
+    rect(21, 32, 32, 33, '#dcc099'); rect(21, 31, 32, 31, '#c9a77f'); rect(21, 33, 32, 33, '#cdb08a');
+    rect(22, 29, 31, 30, '#e3c9a4'); rect(22, 29, 31, 29, '#cfae86');
     for (const [x, c, d] of [[129, '#8fa3c8', '#7a8fb6'], [133, P.amber, '#e09a26']]) { rect(x, 29, x + 2, 33, c); rect(x + 2, 29, x + 2, 33, d); rect(x, 30, x, 32, mix(c, '#ffffff', 0.4)); rect(x, 28, x + 2, 28, '#c9cad0'); rect(x, 31, x + 2, 31, mix(c, '#ffffff', 0.7)); }
 
-    // Tracking box closes in on the silent speaker's lips.
-    if (cur) {
-      const S = xs[1], my = 21, lt = t - cur.a, pad = lt < 360 ? Math.ceil((360 - lt) / 120) : 0;
+    // Tracking box closes in on Austin's lips while he mouths.
+    if (answering) {
+      const my = 21, lt = t - cur.a, pad = lt < 360 ? Math.ceil((360 - lt) / 120) : 0;
       const x0 = S - 6 - pad, x1 = S + 6 + pad, y0 = my - 2 - pad, y1 = my + 3 + pad;
       for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { set(x, y, P.cool); set(x + dx, y, P.cool); set(x, y + dy, P.cool); }
     }
 
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const c = buf[y * cols + x]; if (c) px(g, x, y, c, 1, 0.9); }
 
-    ctx.textBaseline = 'middle';
-
-    // What the phone speaks, in the teammate's own voice. The dotted tail rises from the phone.
+    // Speech: a plain bubble from the asker, who talks out loud, and a voice bubble from the phone,
+    // which speaks Austin's silent words. Both sit above the heads and stay inside the crop.
     if (cur) {
+      const phone = cur.who === 'austin';
       const shown = cur.words.filter((w) => t >= w.a).map((w) => w.w).join(' ');
-      const bf = Math.max(11, Math.round(g.cell * 2.1));
-      ctx.font = `500 ${bf}px Geist, system-ui, sans-serif`;
+      const bf = Math.max(Math.round(12 * dpr), Math.round(g.cell * 2.1));
+      ctx.font = `500 ${bf}px Geist, system-ui, sans-serif`; ctx.textBaseline = 'middle';
       const full = ctx.measureText(cur.words.map((w) => w.w).join(' ')).width;
-      const wC = Math.ceil(full / g.cell) + 9, hC = Math.ceil(bf / g.cell) + 3;
-      const bx = Math.max(1, Math.min(cols - wC - 1, 84 - offX)), by = 2;
+      const inset = phone ? 6 : 3, wC = Math.min(cols - 2, Math.ceil(full / g.cell) + inset + 3), hC = Math.ceil(bf / g.cell) + 3;
+      const bx = Math.max(1, Math.min(cols - wC - 1, (phone ? 76 : 24) - offX)), by = 2;
       for (let y = by; y < by + hC; y++) for (let x = bx; x < bx + wC; x++) {
         const edge = y === by || y === by + hC - 1 || x === bx || x === bx + wC - 1;
         const corner = (y === by || y === by + hC - 1) && (x === bx || x === bx + wC - 1);
         if (!corner) px(g, x, y, edge ? P.ink : P.white, 1, 1);
       }
-      const tailX = 80 - offX, phase = reduce ? 0 : Math.floor(ms / 160) % 3;
-      for (let y = 32; y >= by + hC; y--) if ((32 - y + 3 - phase) % 3 === 0) px(g, tailX, y, P.ink, 0.55, 0.45);
-      const mid = by + Math.floor(hC / 2), lvl = word ? 1 : 0;
-      [[2, 1], [3, 2], [4, 1]].forEach(([dx, h]) => { for (let k = -h * lvl; k <= h * lvl; k++) px(g, bx + dx, mid + k, P.hot, 1, 0.8); });
+      if (phone) {
+        const tailX = 80 - offX, phase = reduce ? 0 : Math.floor(ms / 160) % 3;
+        for (let y = 32; y >= by + hC; y--) if ((32 - y + 3 - phase) % 3 === 0) px(g, tailX, y, P.ink, 0.55, 0.45);
+        const mid = by + Math.floor(hC / 2), lvl = word ? 1 : 0;
+        [[2, 1], [3, 2], [4, 1]].forEach(([dx, h]) => { for (let k = -h * lvl; k <= h * lvl; k++) px(g, bx + dx, mid + k, P.hot, 1, 0.8); });
+      } else {
+        const tx = Math.max(bx + 2, Math.min(bx + wC - 3, A + 8 - offX));
+        px(g, tx, by + hC, P.ink, 1, 1); px(g, tx - 1, by + hC, P.ink, 1, 1); px(g, tx - 1, by + hC + 1, P.ink, 1, 1);
+        px(g, tx, by + hC - 1, P.white, 1, 1);
+      }
       ctx.fillStyle = P.ink;
-      ctx.fillText(shown, g.ox + (bx + 6) * g.cell, g.oy + (by + hC / 2) * g.cell);
+      ctx.fillText(shown, g.ox + (bx + inset) * g.cell, g.oy + (by + hC / 2) * g.cell);
     }
   }));
 })();
