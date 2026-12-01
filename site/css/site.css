@@ -71,7 +71,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Hero */
 .hero { padding: clamp(40px, 5.5vw, 72px) 0 clamp(64px, 8vw, 104px); border-bottom: 1px solid var(--line); }
-.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy phone" "cta phone"; column-gap: clamp(48px, 8vw, 128px); align-items: center; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); grid-template-areas: "copy phone" "cta phone"; column-gap: clamp(48px, 8vw, 128px); align-items: center; }
 .hero-copy { grid-area: copy; align-self: end; }
 .hero-cta { grid-area: cta; align-self: start; }
 h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055em; }
