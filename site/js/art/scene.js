@@ -108,16 +108,16 @@
 
     // Windows: a clean two-tone sky, far towers, nearer buildings with a few lit windows.
     for (const { a, b, blocks } of SKY) {
-      rect(a, 3, b, 22, P.frame);
-      rect(a + 1, 4, b - 1, 21, (x, y) => (y < 10 ? P.sky1 : y === 10 && bay(x, y) < 0.5 ? P.sky1 : P.sky2));
+      rect(a, 3, b, 25, P.frame);
+      rect(a + 1, 4, b - 1, 24, (x, y) => (y < 10 ? P.sky1 : y === 10 && bay(x, y) < 0.5 ? P.sky1 : P.sky2));
       for (const k of blocks) {
-        const x1 = Math.min(k.x + k.w - 1, b - 1), top = 22 - k.h;
-        if (k.far) { rect(k.x, top, x1, 21, P.far); continue; }
-        rect(k.x, top, x1, 21, (x, y) => (y === top ? P.cityL : (x - k.x) % 2 === 1 && y % 2 === 0 && y < 20 && hash(x * 13 + y + k.seed) < 0.3 ? P.lit : P.city));
+        const x1 = Math.min(k.x + k.w - 1, b - 1), top = 25 - k.h;
+        if (k.far) { rect(k.x, top, x1, 24, P.far); continue; }
+        rect(k.x, top, x1, 24, (x, y) => (y === top ? P.cityL : (x - k.x) % 2 === 1 && y % 2 === 0 && y < 23 && hash(x * 13 + y + k.seed) < 0.3 ? P.lit : P.city));
       }
-      for (let mx = a + 14; mx < b - 2; mx += 14) rect(mx, 4, mx, 21, P.frame);
-      rect(a + 1, 12, b - 1, 12, P.frame);
-      rect(a - 1, 22, b + 1, 22, P.leg);
+      for (let mx = a + 14; mx < b - 2; mx += 14) rect(mx, 4, mx, 24, P.frame);
+      rect(a + 1, 7, b - 1, 7, P.frame);
+      rect(a - 1, 25, b + 1, 25, P.leg);
     }
 
     // Pendant lamps with a soft pool of light.
@@ -162,11 +162,11 @@
       rect(cx - 5, 43, cx - 2, 43, P.shoe); rect(cx + 2, 43, cx + 5, 43, P.shoe);
     }
     function monitor(cx) {
-      rect(cx - 8, 24, cx + 8, 31, P.mon);
-      rect(cx - 8, 24, cx + 8, 24, P.monRim);
-      rect(cx - 8, 31, cx + 8, 31, P.monD);
-      set(cx, 27, P.monRim);
-      rect(cx - 1, 32, cx + 1, 33, P.stand); rect(cx - 2, 34, cx + 2, 34, P.stand);
+      rect(cx - 7, 27, cx + 7, 32, P.mon);
+      rect(cx - 7, 27, cx + 7, 27, P.monRim);
+      rect(cx - 7, 32, cx + 7, 32, P.monD);
+      set(cx, 29, P.monRim);
+      rect(cx - 1, 33, cx + 1, 33, P.stand);
     }
     // Forearms reach under the monitor to the keyboard; one hand lifts now and then while typing.
     function arms(cx, o, lift) {
@@ -200,9 +200,9 @@
     for (const lx of [6, 58, 102, 152]) rect(lx, 37, lx + 1, 42, P.leg);
     monitor(A); monitor(B);
     arms(A, a, typing(700, 260)); arms(B, b, typing(2100, 150));
-    rect(S - 8, 26, S + 8, 33, P.lap);
-    rect(S - 8, 26, S + 8, 26, P.lapEdge); rect(S - 8, 27, S - 8, 33, P.lapEdge); rect(S + 8, 27, S + 8, 33, P.lapEdge);
-    rect(S - 1, 29, S + 1, 30, P.white);
+    rect(S - 8, 28, S + 8, 33, P.lap);
+    rect(S - 8, 28, S + 8, 28, P.lapEdge); rect(S - 8, 29, S - 8, 33, P.lapEdge); rect(S + 8, 29, S + 8, 33, P.lapEdge);
+    rect(S - 1, 30, S + 1, 31, P.white);
     rect(S - 10, 34, S + 10, 34, P.lapEdge);
     // Mug with rising steam.
     rect(93, 31, 96, 34, P.white); rect(93, 32, 96, 32, P.amber); rect(96, 31, 96, 34, P.frame);
