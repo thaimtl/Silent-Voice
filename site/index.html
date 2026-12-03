@@ -32,10 +32,10 @@
       <span>Silent Voice</span>
     </a>
     <nav aria-label="Main">
-      <a href="#vision">Vision</a>
-      <a href="#realtime">Real time</a>
       <a href="#product">Product</a>
-      <a href="#proof">Proof of concept</a>
+      <a href="#vision">Vision</a>
+      <a href="#why">Why now</a>
+      <a href="#proof">Proof</a>
     </nav>
     <a class="btn dark" href="#join">Get early access</a>
   </div>
@@ -43,58 +43,19 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas class="hero-field" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
-    <div class="hero-copy">
-      <a class="label hero-label" href="#vision">Real-time silent speech</a>
-      <h1>Mouth the words.<br>Be heard in <span class="nw">your own voice.</span></h1>
-      <p class="lede">Silent Voice reads your lips through your phone or laptop camera and speaks the words for you, in real time.</p>
-    </div>
-    <div class="hero-cta">
-      <form class="signup" action="#" data-waitlist>
-        <label class="vh" for="email-hero">Email address</label>
-        <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
-        <input type="hidden" name="source" value="hero">
-        <input type="text" name="_gotcha" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn dark" type="submit">Get early access</button>
-      </form>
-      <p class="fine" data-status role="status"></p>
-      <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0&nbsp;<span class="arrow" aria-hidden="true">&darr;</span></a>
-    </div>
-
-    <figure class="phone" role="img" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
-      <div class="screen">
-        <div class="island" aria-hidden="true"></div>
-        <div class="sb" aria-hidden="true">
-          <span class="sb-time">9:41</span>
-          <span class="sb-icons">
-            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-            <svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c.4 0 .8.2 1.1.4L8 11.4 6.9 10.1c.3-.2.7-.4 1.1-.4Z"/></svg>
-            <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".4"/></svg>
-          </span>
-        </div>
-        <div class="call-head">
-          <span class="call-avatar">M</span>
-          <p class="call-name">Mom</p>
-          <p class="call-time">Silent Voice call, 02:14</p>
-        </div>
-        <div class="cam">
-          <canvas id="lips" aria-hidden="true"></canvas>
-          <span class="cam-tag">You</span>
-        </div>
-        <p class="caption" id="caption" aria-hidden="true"></p>
-        <div class="voice">
-          <canvas id="wave" aria-hidden="true"></canvas>
-          <span>Speaking in your voice</span>
-        </div>
-        <div class="controls" aria-hidden="true">
-          <span class="ctl on"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5.5a6.5 6.5 0 0 0 5.75 6.45V21h1.5v-2.55A6.5 6.5 0 0 0 18.5 12H17Z"/><path d="M4 3l16 18" stroke="currentColor" stroke-width="1.8"/></svg></span>
-          <span class="ctl"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span>
-          <span class="ctl on"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="700" font-family="-apple-system, system-ui, sans-serif" fill="currentColor">CC</text></svg></span>
-          <span class="ctl end"><svg viewBox="0 0 24 24"><path d="M12 9c-2.7 0-5.3.6-7.6 1.8-.6.3-.9.9-.9 1.5v2.4c0 .7.6 1.2 1.3 1.1l3.2-.6c.6-.1 1-.6 1-1.2v-1.6a12 12 0 0 1 6 0V14c0 .6.4 1.1 1 1.2l3.2.6c.7.1 1.3-.4 1.3-1.1v-2.4c0-.6-.3-1.2-.9-1.5A16.6 16.6 0 0 0 12 9Z"/></svg></span>
-        </div>
-        <div class="home-ind" aria-hidden="true"></div>
-      </div>
-    </figure>
+    <h1>Your voice,<br>even when <span class="nw">you can't speak.</span></h1>
+    <p class="lede">We're building a future where losing your voice never means losing your words, and anyone can speak anywhere, without making a sound.</p>
+    <form class="signup" action="#" data-waitlist>
+      <label class="vh" for="email-hero">Email address</label>
+      <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      <input type="hidden" name="source" value="hero">
+      <input type="text" name="_gotcha" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn dark" type="submit">Get early access</button>
+    </form>
+    <p class="fine" data-status role="status"></p>
+    <a class="proof-link" href="#proof">Working prototype, 2nd of 650+ at Cal Hacks 13.0&nbsp;<span class="arrow" aria-hidden="true">&darr;</span></a>
   </div>
 </section>
 
@@ -108,9 +69,102 @@
       </article>
       <article class="card hl">
         <h3>With Silent Voice</h3>
-        <p>Your own voice, hands free. Mouth the words and people hear you as you speak, across the table or across a call.</p>
+        <p>Your own voice, hands free, heard as you speak, across the table or across a call.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section" id="product" aria-labelledby="product-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">The app we're building</p>
+      <h2 id="product-h">Mouth the words.<br>Be heard in your own voice.</h2>
+      <p>Phone first, and it works with any camera you already have, including your laptop's.</p>
+    </header>
+    <div class="features">
+      <article>
+        <div class="mini" aria-hidden="true">
+          <canvas class="mini-wave"></canvas>
+          <span class="mini-k">Voice sample 3 of 10</span>
+        </div>
+        <h3>Sounds like you</h3><p>Record your voice before surgery, or clone it from old voicemails and videos.</p>
+      </article>
+      <article>
+        <div class="mini chat" aria-hidden="true">
+          <p class="them"><span>Mom</span>Are you coming on Friday?</p>
+          <p class="you"><span>You, in your voice</span>Yes, I'll be there by six.</p>
+        </div>
+        <h3>Works on any call</h3><p>People on phone and video calls hear your voice directly, and you see their side as captions on your screen.</p>
+      </article>
+      <article>
+        <div class="mini" aria-hidden="true">
+          <p class="mini-big">Session 8</p>
+          <div class="sessions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          <span class="mini-k">Tuned to your lips</span>
+        </div>
+        <h3>Learns how you speak</h3><p>It gets to know the way you talk, so it gets better the more you use it.</p>
+      </article>
+      <article>
+        <div class="mini ask" aria-hidden="true">
+          <p>I'd like the <em>salmon</em></p>
+          <span class="chip">Please repeat</span>
+        </div>
+        <h3>Asks instead of guessing</h3><p>When a word is unclear, it asks you to repeat it. It never puts words in your mouth.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="realtime" aria-labelledby="rt-h">
+  <div class="wrap">
+    <div class="rt-top">
+      <header class="sec-head">
+        <p class="label">Real time</p>
+        <h2 id="rt-h">Your voice starts before your sentence ends.</h2>
+        <p>No typing, and no waiting for the end of the sentence. Your voice arrives while you're still mouthing the words, so a conversation keeps its rhythm.</p>
+      </header>
+      <figure class="phone" role="img" aria-label="Animated preview of the Silent Voice app on an iPhone: during a call, lips mouth a sentence silently, the words appear as captions, then play in the speaker's own voice">
+        <div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="sb" aria-hidden="true">
+            <span class="sb-time">9:41</span>
+            <span class="sb-icons">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c.4 0 .8.2 1.1.4L8 11.4 6.9 10.1c.3-.2.7-.4 1.1-.4Z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".4"/></svg>
+            </span>
+          </div>
+          <div class="call-head">
+            <span class="call-avatar">M</span>
+            <p class="call-name">Mom</p>
+            <p class="call-time">Silent Voice call, 02:14</p>
+          </div>
+          <div class="cam">
+            <canvas id="lips" aria-hidden="true"></canvas>
+            <span class="cam-tag">You</span>
+          </div>
+          <p class="caption" id="caption" aria-hidden="true"></p>
+          <div class="voice">
+            <canvas id="wave" aria-hidden="true"></canvas>
+            <span>Speaking in your voice</span>
+          </div>
+          <div class="controls" aria-hidden="true">
+            <span class="ctl on"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5.5a6.5 6.5 0 0 0 5.75 6.45V21h1.5v-2.55A6.5 6.5 0 0 0 18.5 12H17Z"/><path d="M4 3l16 18" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="ctl"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span>
+            <span class="ctl on"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="700" font-family="-apple-system, system-ui, sans-serif" fill="currentColor">CC</text></svg></span>
+            <span class="ctl end"><svg viewBox="0 0 24 24"><path d="M12 9c-2.7 0-5.3.6-7.6 1.8-.6.3-.9.9-.9 1.5v2.4c0 .7.6 1.2 1.3 1.1l3.2-.6c.6-.1 1-.6 1-1.2v-1.6a12 12 0 0 1 6 0V14c0 .6.4 1.1 1 1.2l3.2.6c.7.1 1.3-.4 1.3-1.1v-2.4c0-.6-.3-1.2-.9-1.5A16.6 16.6 0 0 0 12 9Z"/></svg></span>
+          </div>
+          <div class="home-ind" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </div>
+    <figure class="tracks" aria-label="Timeline of one sentence. With Silent Voice, each word is spoken right after it is mouthed. Typing to speak only plays the sentence after it is fully typed.">
+      <div class="lane"><span class="lane-k">Your lips</span><canvas data-lane="lips"></canvas></div>
+      <div class="lane"><span class="lane-k">Words read</span><canvas data-lane="words"></canvas></div>
+      <div class="lane"><span class="lane-k">Silent Voice</span><canvas data-lane="voice"></canvas></div>
+      <div class="lane dimmed"><span class="lane-k">Typing to speak</span><canvas data-lane="typed"></canvas></div>
+    </figure>
   </div>
 </section>
 
@@ -137,76 +191,17 @@
         </li>
         <li>
           <span class="stage-k">Later</span>
-          <div><h3>Silent speech for everyone</h3><p>Take calls and dictate without a sound, in an open office, on a train or late at night. We'll license an engine that runs on the cameras already in phones, laptops and glasses.</p></div>
+          <div><h3>Silent speech for everyone</h3><p>Take calls and dictate without a sound, in an open office, on a train or late at night, and talk to your devices the same way.</p></div>
         </li>
       </ol>
     </div>
-  </div>
-</section>
-
-<section class="section" id="realtime" aria-labelledby="rt-h">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">Real time</p>
-      <h2 id="rt-h">Your voice starts before your sentence ends.</h2>
-      <p>A vision model reads your lips ten times a second while a language model follows the conversation, and each word is spoken the moment the system is sure of it. No typing, no waiting for the end of the sentence, so a conversation keeps its rhythm.</p>
-    </header>
-    <figure class="tracks" aria-label="Timeline of one sentence. With Silent Voice, each word is spoken right after it is mouthed. Typing to speak only plays the sentence after it is fully typed.">
-      <div class="lane"><span class="lane-k">Your lips</span><canvas data-lane="lips"></canvas></div>
-      <div class="lane"><span class="lane-k">Words read</span><canvas data-lane="words"></canvas></div>
-      <div class="lane"><span class="lane-k">Silent Voice</span><canvas data-lane="voice"></canvas></div>
-      <div class="lane dimmed"><span class="lane-k">Typing to speak</span><canvas data-lane="typed"></canvas></div>
-    </figure>
-    <div class="pipe-wrap">
-      <h3 class="pipe-title">Under the hood</h3>
-      <ol class="pipe" aria-label="How Silent Voice turns lip movements into speech">
-        <li><canvas class="node-art" data-icon="camera" aria-hidden="true"></canvas><h4>Camera</h4><p>Your phone or laptop camera finds your mouth.</p></li>
-        <li><canvas class="node-art" data-icon="lips" aria-hidden="true"></canvas><h4>Lip reader</h4><p>Our computer vision model, tuned to you, turns lip movement into words every 100 ms.</p></li>
-        <li><canvas class="node-art" data-icon="context" aria-hidden="true"></canvas><h4>Context check</h4><p>A language model follows the whole conversation to settle look-alike words like pat, bat and mat. It never adds ideas.</p></li>
-        <li><canvas class="node-art" data-icon="voice" aria-hidden="true"></canvas><h4>Your voice</h4><p>Each word is spoken in your cloned voice as soon as the system is sure of it.</p></li>
-        <li><canvas class="node-art" data-icon="out" aria-hidden="true"></canvas><h4>Out</h4><p>To the room, into the call, and as captions on screen.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="product" aria-labelledby="product-h">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label">The app we're building</p>
-      <h2 id="product-h">Made to sound like you,<br>on every call.</h2>
-      <p>Phone first, and it works with any camera you already have, including your laptop's.</p>
-    </header>
-    <div class="features">
-      <article>
-        <div class="mini" aria-hidden="true">
-          <canvas class="mini-wave"></canvas>
-          <span class="mini-k">Voice sample 3 of 10</span>
-        </div>
-        <h3>Sounds like you</h3><p>Record your voice before surgery, or clone it from old voicemails and videos.</p>
-      </article>
-      <article>
-        <div class="mini chat" aria-hidden="true">
-          <p class="them"><span>Mom</span>Are you coming on Friday?</p>
-          <p class="you"><span>You, in your voice</span>Yes, I'll be there by six.</p>
-        </div>
-        <h3>Works on any call</h3><p>People on phone and video calls hear your voice directly, and you see their side as captions on your screen.</p>
-      </article>
-      <article>
-        <div class="mini" aria-hidden="true">
-          <p class="mini-big">Session 8</p>
-          <div class="sessions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
-          <span class="mini-k">Tuned to your lips</span>
-        </div>
-        <h3>Learns how you speak</h3><p>The lip reader tunes itself to your face, so it gets better the more you use it.</p>
-      </article>
-      <article>
-        <div class="mini ask" aria-hidden="true">
-          <p>I'd like the <em>salmon</em></p>
-          <span class="chip">Please repeat</span>
-        </div>
-        <h3>Asks instead of guessing</h3><p>When a word is unclear, it asks you to repeat it. It never puts words in your mouth.</p>
-      </article>
+    <div class="world">
+      <h3 class="pipe-title">The world we're building</h3>
+      <ul class="pillars">
+        <li><h3>No one loses their voice for good</h3><p>Save your voice before surgery, or rebuild it from old videos and voicemails, and it stays yours for life.</p></li>
+        <li><h3>Speech without sound</h3><p>Talk to people and to computers anywhere, in a meeting, on a train or next to someone asleep, without making a sound.</p></li>
+        <li><h3>Every conversation, open to all</h3><p>Phone calls, meetings, classrooms and dinner tables, open to anyone who can move their lips.</p></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -240,7 +235,7 @@
     </div>
     <div class="bet">
       <span class="ev-k">Our bet</span>
-      <p><b>The model is ours.</b> Our ML team is building our own lip-reading model, paired with a language model that follows the conversation, so every gain can ship as a software update to devices people already have. People who rely on it every day can't afford a wrong word, so building for them first forces the accuracy everyone else will expect.</p>
+      <p><b>The model is ours.</b> Every gain ships as a software update to devices people already have. People who rely on it every day can't afford a wrong word, so building for them first forces the accuracy everyone else will expect.</p>
     </div>
   </div>
 </section>
@@ -250,7 +245,7 @@
     <header class="sec-head">
       <p class="label">Proof of concept</p>
       <h2 id="proof-h">We built the first version in 36 hours. It worked on a live call.</h2>
-      <p>Four McGill students tuned an off-the-shelf lip reader to one teammate and cloned his voice. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
+      <p>Four McGill students built a working prototype for one teammate. On a live phone call he mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.</p>
     </header>
     <figure class="hack-wrap" role="img" aria-label="Illustration: at the hackathon, a teammate asks Austin how he feels about the hackathon. Austin mouths his answer without a sound and a phone on the table speaks it in his voice.">
       <canvas class="hack" aria-hidden="true"></canvas>
@@ -275,30 +270,12 @@
     <header class="sec-head">
       <p class="label">What we're building now</p>
       <h2 id="next-h">From a weekend prototype to an app anyone can use.</h2>
-      <p>The prototype used an off-the-shelf lip reader. Now we're building our own model, trained on consented data, and proving its accuracy with patients before anyone relies on it.</p>
+      <p>Now we're turning that weekend into an app people can rely on every day, and proving it with patients before anyone depends on it.</p>
     </header>
-    <div class="then-now">
-      <article class="card">
-        <h3 class="muted">Hackathon prototype</h3>
-        <ul>
-          <li>Laptop, webcam and sensor pads on the face</li>
-          <li>An off-the-shelf lip reader, tuned to one speaker</li>
-          <li>Built for one live demo call</li>
-        </ul>
-      </article>
-      <article class="card hl">
-        <h3>Silent Voice app</h3>
-        <ul>
-          <li>A phone-first app, camera only, nothing on your face</li>
-          <li>Our own lip-reading model, built for silent speech</li>
-          <li>Made for everyday life, in person and on calls</li>
-        </ul>
-      </article>
-    </div>
     <div class="status">
       <h3 class="pipe-title">Where we are today</h3>
       <ol class="status-list">
-        <li class="now"><canvas class="st-art" data-art="train" aria-hidden="true"></canvas><span class="st-k">In progress</span><div><h4>Training our own lip reader</h4><p>Built for silent speech and trained on recordings from consenting speakers, so we own the data it learns from.</p></div></li>
+        <li class="now"><canvas class="st-art" data-art="train" aria-hidden="true"></canvas><span class="st-k">In progress</span><div><h4>Building our own model</h4><p>Made for silent speech from the ground up, on data we own.</p></div></li>
         <li><canvas class="st-art" data-art="pilot" aria-hidden="true"></canvas><span class="st-k">Up next</span><div><h4>Clinical pilots</h4><p>Testing with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations and improve it.</p></div></li>
         <li><canvas class="st-art" data-art="access" aria-hidden="true"></canvas><span class="st-k">After that</span><div><h4>Early access</h4><p>The app opens to patients on the waitlist first, and silent dictation follows on the same engine.</p></div></li>
       </ol>
@@ -355,11 +332,12 @@
 </svg>
 
 <script src="js/pixel.js" defer></script>
+<script src="js/lips.js" defer></script>
+<script src="js/art/field.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="js/art/timeline.js" defer></script>
 <script src="js/art/waves.js" defer></script>
 <script src="js/art/scene.js" defer></script>
-<script src="js/art/pipeline.js" defer></script>
 <script src="js/art/status.js" defer></script>
 <script src="js/art/hackathon.js" defer></script>
 <script src="js/site.js" defer></script>
