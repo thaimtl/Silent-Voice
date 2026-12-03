@@ -1,0 +1,5 @@
+# Silent Voice welcomes search engines and AI agents.
+User-agent: *
+Allow: /
+
+Sitemap: https://silentvoice.io/sitemap.xml
