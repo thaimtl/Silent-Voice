@@ -88,6 +88,7 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
 .proof-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 24px; font-size: 15px; color: var(--ink-2); text-decoration: none; }
 .proof-link:hover { color: var(--ink); }
 .fine:empty { margin: 0; }
+.fine + .fine { margin-top: 6px; }
 .proof-link .arrow { transition: transform .3s var(--ease); }
 .proof-link:hover .arrow { transform: translateY(2px); }
 
@@ -291,7 +292,6 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
 .who span { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #fff; font-size: 14px; color: var(--ink-2); transition: border-color .2s, color .2s, background-color .2s; }
 .who input:checked + span { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .who input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.cta-actions { display: flex; gap: 8px; justify-content: center; margin-top: 28px; }
 
 .foot { padding: 32px 0 40px; font-size: 15px; color: var(--muted); }
 .foot-in { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
@@ -341,7 +341,8 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
   .signup, .signup-row { flex-direction: column; }
   h1 { font-size: min(44px, 11vw); }
   .phone { width: min(100%, 280px); }
-  .who span { height: 44px; padding: 0 14px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .who span { height: 44px; padding: 0 14px; width: 100%; justify-content: center; }
   .mini { height: 150px; }
   .signup input { flex: none; height: 48px; }
   .signup .btn { width: 100%; height: 48px; }
@@ -350,7 +351,6 @@ h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055
   .bet { grid-template-columns: 1fr; gap: 10px; padding: 24px; }
   .proof-link { display: block; margin-top: 16px; }
   .scene { aspect-ratio: 21 / 11; }
-  .cta-actions { flex-direction: column; width: 100%; }
   .compare, .then-now, .features { grid-template-columns: 1fr; }
   .foot-in { gap: 20px; }
 }
