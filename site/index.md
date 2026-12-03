@@ -1,0 +1,68 @@
+# Silent Voice: your voice, even when you can't speak
+
+We're building a future where losing your voice never means losing your words, and anyone can speak anywhere, without making a sound.
+
+Silent Voice is in development and not yet available. Join the free early access list at https://silentvoice.io/#join.
+
+## The problem
+
+A laryngectomy removes the voice box, so patients wake up with no voice at all. Their lips still move and the words are all still there, only the sound is gone.
+
+- What most people use today: a buzzer held against the neck. The voice sounds mechanical, it ties up a hand, and it can be hard to follow on the phone.
+- With Silent Voice: your own voice, hands free, heard as you speak, across the table or across a call.
+
+## The app we're building: mouth the words, be heard in your own voice
+
+Phone first, and it works with any camera you already have, including your laptop's.
+
+- Sounds like you: record your voice before surgery, or clone it from old voicemails and videos.
+- Works on any call: people on phone and video calls hear your voice directly, and you see their side as captions on your screen.
+- Learns how you speak: it gets to know the way you talk, so it gets better the more you use it.
+- Asks instead of guessing: when a word is unclear, it asks you to repeat it. It never puts words in your mouth.
+
+## Real time
+
+Your voice starts before your sentence ends. There is no typing and no waiting for the end of the sentence, so a conversation keeps its rhythm.
+
+## Where this goes
+
+For most people, silent speech will be a convenience. For someone without a voice box, it's the only voice they have. So they get it first, and the same engine then reaches anyone who can't, or shouldn't, make a sound.
+
+1. First, people who lost their voice box: laryngectomy patients, offered directly to patients as a monthly subscription.
+2. Next, all voice loss: people with a tracheostomy, head and neck cancer, vocal cord damage or doctor's orders to rest their voice.
+3. Later, silent speech for everyone: take calls and dictate without a sound, in an open office, on a train or late at night, and talk to your devices the same way.
+
+The world we're building:
+
+- No one loses their voice for good. Save your voice before surgery, or rebuild it from old videos and voicemails, and it stays yours for life.
+- Speech without sound. Talk to people and to computers anywhere, without making a sound.
+- Every conversation, open to all. Phone calls, meetings, classrooms and dinner tables, open to anyone who can move their lips.
+
+## Why now
+
+The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone, laptop and pair of smart glasses already has a camera that can see your mouth. What's missing is a model that reads lips well enough, and that's what Silent Voice is building.
+
+- 70% of laryngectomy patients in a small 2026 Vanderbilt study preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
+- About $2B was reportedly paid by Apple for Q.ai, whose patents describe silent speech in headphones or glasses (Engadget, 2026).
+- $499 is the early-bird price for silent-speech glasses from a YC-backed startup expected to ship in early 2027 (Digital Trends, 2026).
+
+## Proof of concept
+
+The first version was built in 36 hours at Cal Hacks 13.0 in October 2026, where it placed 2nd overall of 650+ projects. On a live phone call, a teammate mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.
+
+- [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p)
+- [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
+- [CTV News: McGill students' project aims to give cancer patients their voice back](https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/)
+- [McGill Reporter: Silent Voice captures second place at world's largest collegiate hackathon](https://reporter.mcgill.ca/silent_voice_cal_hacks/)
+
+## Where we are today
+
+1. In progress: building our own model, made for silent speech from the ground up, on data we own.
+2. Up next: clinical pilots with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations.
+3. After that: early access opens to patients on the waitlist first, and silent dictation follows on the same engine.
+
+## Contact
+
+- Join the early access list: https://silentvoice.io/#join
+- Email: hello@silentvoice.io
+- [About](https://silentvoice.io/about) · [Contact](https://silentvoice.io/contact) · [Privacy](https://silentvoice.io/privacy)
