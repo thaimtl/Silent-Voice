@@ -88,18 +88,41 @@
   }
 
   // Statement: words fill from grey to black as it scrolls through the viewport.
-  const st = document.querySelector('[data-scrub]');
-  if (st) {
-    const text = st.textContent.trim().split(/\s+/);
-    st.textContent = '';
-    text.forEach((w, i) => { const sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = w; st.append(sp, i < text.length - 1 ? ' ' : ''); });
-    const words = [...st.querySelectorAll('.sw')];
-    const update = () => {
-      const r = st.getBoundingClientRect();
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
-      const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < n));
-    };
-    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  // The story after the hero: a pinned stage plays one line at a time. Each line fades up, fills word by word in
+  // reading order, holds, then lifts away as the next one rises in. With reduced motion the lines simply stack.
+  const story = document.querySelector('.story');
+  if (story) {
+    const track = story.querySelector('.story-track'), stage = story.querySelector('.story-stage');
+    const lines = [...story.querySelectorAll('[data-line]')];
+    const words = lines.map((el) => {
+      const text = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      return text.map((w, i) => { const sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = w; el.append(sp, i < text.length - 1 ? ' ' : ''); return sp; });
+    });
+    if (reduce) {
+      story.classList.add('static');
+      words.flat().forEach((w) => w.classList.add('lit'));
+    } else {
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const r = track.getBoundingClientRect(), run = r.height - stage.offsetHeight;
+        const p = Math.min(1, Math.max(0, -r.top / run)), seg = 1 / lines.length;
+        const k = Math.min(lines.length - 1, Math.floor(p / seg)), t = (p - k * seg) / seg;
+        lines.forEach((el, i) => {
+          const last = i === lines.length - 1;
+          el.classList.toggle('on', (i === k && (last || t < 0.86)) || (i === k + 1 && t >= 0.86));
+          el.classList.toggle('past', i < k || (i === k && !last && t >= 0.86));
+        });
+        // Fill finishes by two thirds of the line's scroll, so it holds fully lit before leaving.
+        const fill = Math.min(1, Math.max(0, (t - 0.06) / 0.6));
+        words.forEach((ws, i) => {
+          const n = i < k ? ws.length : i > k ? 0 : Math.round(fill * ws.length);
+          ws.forEach((w, j) => w.classList.toggle('lit', j < n));
+        });
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); update();
+    }
   }
 })();

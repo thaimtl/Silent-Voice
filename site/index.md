@@ -4,14 +4,16 @@ We're building a future where losing your voice never means losing your words, a
 
 Silent Voice is in development and not yet available. Join the free early access list at https://silentvoice.io/#join.
 
-## The problem
+## Why it matters
 
-A laryngectomy removes the voice box, so patients wake up with no voice at all. Their lips still move and the words are all still there, only the sound is gone.
+You'll say thousands of words today, ordering a coffee, answering a call, telling someone you love them. Now imagine your lips still moving, and no sound coming out. That's the reality for people who lose their voice box to cancer.
+
+A laryngectomy removes the voice box, most often to treat throat cancer, so patients wake up with no voice at all. Their lips still move and the words are all still there, only the sound is gone.
 
 - What most people use today: a buzzer held against the neck. The voice sounds mechanical, it ties up a hand, and it can be hard to follow on the phone.
 - With Silent Voice: your own voice, hands free, heard as you speak, across the table or across a call.
 
-## The app we're building: mouth the words, be heard in your own voice
+## The app: mouth the words, be heard in your own voice
 
 Phone first, and it works with any camera you already have, including your laptop's.
 
