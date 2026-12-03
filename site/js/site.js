@@ -31,12 +31,6 @@
     });
   });
 
-  // "For investors" links jump to the form with Investor selected.
-  document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => {
-    const r = document.querySelector(`input[name="who"][value="${a.dataset.pick}"]`);
-    if (r) { r.checked = true; setTimeout(() => document.getElementById('email-cta')?.focus({ preventScroll: true }), 400); }
-  }));
-
   // Reveal blocks as they scroll in.
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
