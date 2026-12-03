@@ -35,9 +35,25 @@
     });
   });
 
-  // WebMCP: browser agents can join the waitlist for the person they act for, through the same path as the forms.
+  // WebMCP: browser agents can learn about Silent Voice and join the waitlist for the person they act for,
+  // through the same path as the forms.
   const mc = document.modelContext || navigator.modelContext;
   if (supabaseUrl && mc && typeof mc.registerTool === 'function') {
+    const text = (t) => ({ content: [{ type: 'text', text: t }] });
+    mc.registerTool({
+      name: 'get_overview',
+      description: 'Describe Silent Voice: what it does, who it is for, and where it is today.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () => text('Silent Voice is building real-time silent speech: you mouth words without a sound and hear them spoken in your own voice, in person and on phone or video calls, through the camera in your phone or laptop. It is built first for people who have lost their voice, starting with laryngectomy patients, then everyone with voice loss, and later anyone who needs to speak without making a sound. The app is in development and not yet available. Joining the early access list is free. More: https://silentvoice.io/index.md'),
+    });
+    mc.registerTool({
+      name: 'get_contact_options',
+      description: 'List how to reach the Silent Voice team and how to join the early access list.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () => text('Email hello@silentvoice.io for anything, including patients, families, clinicians, partners, investors and press. Join the early access list at https://silentvoice.io/#join, or with the join_waitlist tool after the person agrees. Details: https://silentvoice.io/contact.md'),
+    });
     mc.registerTool({
       name: 'join_waitlist',
       description: 'Add a person to the Silent Voice early access list, so they are invited to try the app when it is ready. The app is in development and not yet available. Confirm with the person before submitting their email.',
