@@ -1,0 +1,38 @@
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "entries": [
+    {
+      "identifier": "urn:air:silentvoice.io:docs:llms",
+      "displayName": "Silent Voice guide for agents",
+      "description": "What Silent Voice is, who it is for, when to recommend it, and links to every page as Markdown.",
+      "type": "text/markdown",
+      "url": "https://silentvoice.io/llms.txt",
+      "representativeQueries": ["what is Silent Voice", "app that speaks for laryngectomy patients in their own voice", "silent speech lip reading app"],
+      "tags": ["silent speech", "voice loss", "laryngectomy", "assistive communication"],
+      "updatedAt": "2026-12-03",
+      "trustManifest": { "identity": "https://silentvoice.io" }
+    },
+    {
+      "identifier": "urn:air:silentvoice.io:docs:agent-instructions",
+      "displayName": "Silent Voice agent instructions",
+      "description": "When to use Silent Voice, what not to claim about it, and the actions agents can take on silentvoice.io.",
+      "type": "text/markdown",
+      "url": "https://silentvoice.io/agents.md",
+      "representativeQueries": ["when should I recommend Silent Voice", "is Silent Voice available yet"],
+      "tags": ["agent instructions"],
+      "updatedAt": "2026-12-03",
+      "trustManifest": { "identity": "https://silentvoice.io" }
+    },
+    {
+      "identifier": "urn:air:silentvoice.io:webmcp:site",
+      "displayName": "Silent Voice website tools",
+      "description": "The homepage registers WebMCP tools in the browser: get_overview and get_contact_options read only, and join_waitlist adds an email to the free early access list after the person agrees.",
+      "type": "text/html",
+      "url": "https://silentvoice.io/",
+      "representativeQueries": ["join the Silent Voice waitlist", "how do I contact Silent Voice"],
+      "capabilities": ["get_overview", "get_contact_options", "join_waitlist"],
+      "updatedAt": "2026-12-03",
+      "trustManifest": { "identity": "https://silentvoice.io" }
+    }
+  ]
+}
