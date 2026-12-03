@@ -62,7 +62,7 @@ p { margin: 0; text-wrap: pretty; }
 .nav-in { display: flex; align-items: center; gap: 40px; height: 68px; }
 .nav .btn { height: 40px; padding: 0 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 18px; letter-spacing: -0.03em; }
-.mark { width: 24px; height: 24px; color: var(--accent); shape-rendering: crispEdges; image-rendering: pixelated; translate: 0 1px; }
+.mark { width: 26px; height: 21px; color: var(--accent); }
 .nav nav { display: flex; gap: 28px; margin-right: auto; }
 .nav nav a, .foot nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; transition: color .2s; }
 .nav nav a:hover, .foot nav a:hover { color: var(--ink); }
