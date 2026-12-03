@@ -132,7 +132,7 @@
     rect(offX, 39, cols - 1 + offX, 39, P.base);
 
     // Window behind the table: the Golden Gate over the bay, Marin on the left, the city on the right.
-    const W0 = 4, W1 = 155, WT = 2, WB = 25, water = 23, deck = 19, TOP = 4, T1 = 56, T2 = 104;
+    const W0 = 4, W1 = 155, WT = 2, WB = 27, water = 26, deck = 24, TOP = 4, T1 = 56, T2 = 104;
     rect(W0, WT, W1, WB, (x, y) => (y >= water ? (y === water ? P.waterD : P.water) : y < 11 || (y === 11 && bay(x, y) < 0.5) ? P.sky1 : P.sky2));
     if (!reduce) for (let i = 0; i < 9; i++) {
       const y = water + 1 + (i % 2), x = W0 + 6 + ((i * 37 + Math.floor(ms / 900) * (i % 2 ? 1 : -1)) % 140 + 140) % 140;
@@ -197,15 +197,14 @@
       // Thin frames: a rim around each eye, a bridge, temples back to the ears.
       const gc = o.glasses, lo = mix(o.skin, gc, o.browline ? 0.15 : 0.3), lens = mix(o.skin, '#ffffff', 0.45), ey = cy;
       const [e0, e1] = o.turn ? [0, 4] : [-2, 2];
+      // Two separate lenses joined by a low bridge, so the frames never read as one bar across the eyes.
       for (const e of [e0, e1]) {
         const ex = hx + e;
         rect(ex - 1, ey - 1, ex + 1, ey - 1, gc);
         set(ex - 1, ey, lens); set(ex + 1, ey, lens);
         rect(ex - 1, ey + 1, ex + 1, ey + 1, lo);
       }
-      set(hx + e0 - 2, ey, gc); set(hx + e1 + 2, ey, gc); set(hx + (e0 + e1) / 2, ey - 1, gc);
-      if (o.turn) rect(hx - 4, ey - 1, hx - 3, ey - 1, gc);
-      else { set(hx - 5, ey - 1, gc); set(hx + 5, ey - 1, gc); }
+      set(hx + e0 - 2, ey, gc); set(hx + e1 + 2, ey, gc); set(hx + (e0 + e1) / 2, ey, lo);
       // Mouth: Austin mouths in coral, the asker talks out loud with an ink opening.
       const mx = hx + (o.turn ? 3 : 0), my = cy + 4, lv = o.speaking ? level : -1, open = o.silent ? P.hot : o.lip;
       if (o.silent && lv === 1) { set(mx - 1, my, open); set(mx, my, P.ink); set(mx + 1, my, open); set(mx, my + 1, open); }
