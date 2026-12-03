@@ -61,6 +61,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .nav-in { display: flex; align-items: center; gap: 40px; height: 68px; }
 .nav .btn { height: 40px; padding: 0 16px; }
+.brand { white-space: nowrap; }
+@media (max-width: 359px) { .nav-in { gap: 12px; } .nav .btn { padding: 0 12px; font-size: 14px; } }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 18px; letter-spacing: -0.03em; }
 .mark { width: 26px; height: 21px; color: var(--accent); }
 .nav nav { display: flex; gap: 28px; margin-right: auto; }
@@ -73,6 +75,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero-copy { grid-area: copy; align-self: end; }
 .hero-cta { grid-area: cta; align-self: start; }
 h1 { font-size: clamp(44px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.055em; }
+h1 .nw { white-space: nowrap; }
 .lede { margin-top: 28px; max-width: 26em; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; color: var(--ink-2); }
 .signup { display: flex; gap: 8px; margin-top: 36px; max-width: 480px; }
 .signup input {
