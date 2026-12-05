@@ -50,7 +50,7 @@ The need is real, and everyone else is betting on new hardware. Silent Voice is 
 
 ## Proof of concept
 
-In October 2026, four of us from McGill went to San Francisco for Cal Hacks 13.0, the world's largest collegiate hackathon, up against teams from Stanford, MIT and Berkeley. We set out to hold a phone call without making a sound. By the demo, muscle signals and computer vision were reading our teammate Austin's lips, and the person on the other end of the call heard every word in a clone of his own voice. It won 2nd place out of 650+ projects.
+In October 2026, four of us from McGill took on teams from Stanford, MIT and Berkeley at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon. On a live call, muscle signals and computer vision read our teammate Austin's lips. He never made a sound, yet the person on the other end heard every word in a clone of his own voice. It won 2nd place out of 650+ projects.
 
 - [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p)
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
