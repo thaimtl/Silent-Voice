@@ -31,3 +31,4 @@ It is built first for people who have lost their voice, starting with laryngecto
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
 - [CTV News coverage](https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/)
 - [McGill Reporter coverage](https://reporter.mcgill.ca/silent_voice_cal_hacks/)
+- [Featured on McGill University's official Instagram](https://www.instagram.com/reel/DgdRv1jKBYW/)
