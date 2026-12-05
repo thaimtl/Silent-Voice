@@ -9,6 +9,7 @@
   --accent: #ff5a36;
   --accent-2: #ffb02e;
   --accent-text: #d13a17;
+  --accent-on-dark: #ff8466;
   --cool: #6f8cff;
   --screen: #0d0d10;
   --hero-bg: #0d0d10;
@@ -288,7 +289,7 @@ h1 .nw { white-space: nowrap; }
 .pillars h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
 .pillars p { margin-top: 8px; color: var(--ink-2); font-size: 17px; }
 .bet { display: grid; grid-template-columns: 160px 1fr; gap: 24px; margin-top: 24px; padding: 28px 32px; background: var(--ink); border-radius: var(--radius-lg); }
-.bet .ev-k { margin: 4px 0 0; color: #ff8466; }
+.bet .ev-k { margin: 4px 0 0; color: var(--accent-on-dark); }
 .bet p { max-width: 62ch; color: var(--dark-muted); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
 .bet b { color: #fff; font-weight: 500; }
 
@@ -371,4 +372,4 @@ h1 .nw { white-space: nowrap; }
 .doc-nav .btn { margin-left: auto; }
 
 .hi { color: var(--accent-text); }
-.card.hl .hi, .poc .hi, .bet .hi { color: #ff8466; }
+.card.hl .hi, .poc .hi, .bet .hi { color: var(--accent-on-dark); }
