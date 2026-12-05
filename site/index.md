@@ -44,13 +44,15 @@ The world we're building:
 
 The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone, laptop and pair of smart glasses already has a camera that can see your mouth. What's missing is a model that reads lips well enough, and that's what Silent Voice is building.
 
-- 70% of laryngectomy patients in a small 2026 Vanderbilt study preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
-- About $2B was reportedly paid by Apple for Q.ai, whose patents describe silent speech in headphones or glasses (Engadget, 2026).
-- $499 is the early-bird price for silent-speech glasses from a YC-backed startup expected to ship in early 2027 (Digital Trends, 2026).
+- 70% of laryngectomy patients in a [small 2026 Vanderbilt study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/) preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
+- About $2B was [reportedly paid by Apple](https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html) for Q.ai, whose patents describe silent speech in headphones or glasses.
+- $499 is the early-bird price for silent-speech glasses from a [YC-backed startup](https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence) expected to ship in early 2027.
+
+We're building on a strong foundation. It's our own model, built from the ground up for silent speech on data we own, and held to the standard of someone who can't afford a single wrong word. Get that right, and every phone, laptop and pair of glasses already out there becomes a voice for anyone who needs one.
 
 ## Proof of concept
 
-In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon, against teams from Stanford, MIT and Berkeley. For the demo, our teammate Austin made a phone call without speaking aloud. Muscle sensors and a camera turned his silent speech into his own voice, cloned from a 30-second recording. It won 2nd place out of 650+ projects.
+In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon, against teams from Stanford, MIT and Berkeley. It won 2nd place out of 650+ projects.
 
 - [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p)
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)

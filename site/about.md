@@ -8,7 +8,7 @@ Every year, people lose their voice to a laryngectomy, head and neck cancer, a t
 
 ## How it started
 
-In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon, against teams from Stanford, MIT and Berkeley. For the demo, our teammate Austin made a phone call without speaking aloud. Muscle sensors and a camera turned his silent speech into his own voice, cloned from a 30-second recording. It won 2nd place out of more than 650 projects, and that weekend project became a company.
+In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon, against teams from Stanford, MIT and Berkeley. It won 2nd place out of more than 650 projects, and that weekend project became a company.
 
 ## Where we are going
 
