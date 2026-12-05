@@ -101,7 +101,7 @@
         text(TRAIN_WORDS[e], cx0 + 3, (cy0 + cy1 + 1) / 2, ok ? P.ink : P.muted);
         if (ok) tick(cx1 - 9, (cy0 + cy1) / 2 + 1, P.hot); else cross(cx1 - 5, (cy0 + cy1) / 2, P.edge);
       } else for (let k = 0; k < 3; k++) if (Math.floor(u / 90) % 3 >= k) set(cx0 + 4 + k * 2, (cy0 + cy1) / 2, P.edge);
-      text('lip video', 15, 16.8, P.muted, 'center'); text('model', 38.5, 16.8, P.muted, 'center'); text('its guess', 65.5, 16.8, P.muted, 'center');
+      text('mouthing', 15, 16.8, P.muted, 'center'); text('engine', 38.5, 16.8, P.muted, 'center'); text('the words', 65.5, 16.8, P.muted, 'center');
       // Word accuracy climbs a step each epoch, then drains for the next run.
       text('word accuracy', 2, 22.6, P.ink);
       const bx0 = 23, bx1 = 77, prev = e ? TRAIN_ACC[e - 1] : 0;

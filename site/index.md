@@ -42,13 +42,13 @@ The world we're building:
 
 ## Why now
 
-The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone and laptop already has a camera that can see your mouth. What's missing is a model that reads lips well enough, and that's what Silent Voice is building.
+The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone and laptop already has a camera that can see your mouth. What's missing is a silent speech engine accurate enough to rely on, and that's what Silent Voice is building.
 
 - 70% of laryngectomy patients in a [small 2026 Vanderbilt study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/) preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
 - About $2B was [reportedly paid by Apple](https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html) for Q.ai, whose patents describe silent speech in headphones or glasses.
 - $499 is the early-bird price for silent-speech glasses from a [YC-backed startup](https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence) expected to ship in early 2027.
 
-Our bet is software, running on the cameras people already own. We're building it on a strong foundation, our own model made from the ground up for silent speech, trained on data we own and held to the standard of someone who can't afford a single wrong word. That's how every phone and laptop already out there can give a voice to anyone who needs one.
+Our bet is software, running on the cameras people already own. We're building it on a strong foundation, our own silent speech engine, built from the ground up and trained on data we own, and held to the standard of someone who can't afford a single wrong word. That's how every phone and laptop already out there can give a voice to anyone who needs one.
 
 ## Proof of concept
 
@@ -62,7 +62,7 @@ In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Franci
 
 ## Where we are today
 
-1. In progress: building our own model, made for silent speech from the ground up, on data we own.
+1. In progress: building our silent speech engine, made from the ground up, on data we own.
 2. Up next: clinical pilots with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations.
 3. After that: early access opens to patients on the waitlist first, and silent dictation follows on the same engine.
 

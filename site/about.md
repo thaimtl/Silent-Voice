@@ -16,6 +16,6 @@ We are building for the people who need it most first, starting with laryngectom
 
 ## Where we are today
 
-The app is in development. We are building our own model for silent speech, and we plan to prove it in clinical pilots with patients and speech-language pathologists before anyone depends on it. Patients on the early access list will be the first to try it.
+The app is in development. We are building our own silent speech engine, and we plan to prove it in clinical pilots with patients and speech-language pathologists before anyone depends on it. Patients on the early access list will be the first to try it.
 
 [Join the early access list](https://silentvoice.io/#join) or write to us at [hello@silentvoice.io](mailto:hello@silentvoice.io).
