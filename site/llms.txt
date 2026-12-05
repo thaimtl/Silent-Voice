@@ -27,7 +27,7 @@ It is built first for people who have lost their voice, starting with laryngecto
 
 ## Proof
 
-- [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p): the hackathon prototype, 2nd overall of 650+ projects at Cal Hacks 13.0 (October 2026)
+- [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p): the hackathon prototype, won 2nd place out of 650+ projects at Cal Hacks 13.0 (October 2026)
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
 - [CTV News coverage](https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/)
 - [McGill Reporter coverage](https://reporter.mcgill.ca/silent_voice_cal_hacks/)
