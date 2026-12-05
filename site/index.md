@@ -48,7 +48,7 @@ The need is real, and everyone else is betting on new hardware. Silent Voice is 
 - About $2B was [reportedly paid by Apple](https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html) for Q.ai, whose patents describe silent speech in headphones or glasses.
 - $499 is the early-bird price for silent-speech glasses from a [YC-backed startup](https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence) expected to ship in early 2027.
 
-We're building on a strong foundation. It's our own model, built from the ground up for silent speech on data we own, and held to the standard of someone who can't afford a single wrong word. Get that right, and every phone, laptop and pair of glasses already out there becomes a voice for anyone who needs one.
+We're building on a strong foundation. It's our own model, built from the ground up for silent speech on data we own, and held to the standard of someone who can't afford a single wrong word. And because it runs on the camera in every phone, laptop and pair of glasses already out there, it can give a voice to anyone who needs one.
 
 ## Proof of concept
 
