@@ -371,4 +371,4 @@ h1 .nw { white-space: nowrap; }
 .doc-nav .btn { margin-left: auto; }
 
 .hi { color: var(--accent-text); }
-.card.hl .hi, .poc .hi { color: #ff8466; }
+.card.hl .hi, .poc .hi, .bet .hi { color: #ff8466; }
