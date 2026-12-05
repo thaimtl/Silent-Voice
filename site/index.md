@@ -42,15 +42,17 @@ The world we're building:
 
 ## Why now
 
-The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone, laptop and pair of smart glasses already has a camera that can see your mouth. What's missing is a model that reads lips well enough, and that's what Silent Voice is building.
+The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone and laptop already has a camera that can see your mouth. What's missing is a silent speech engine accurate enough to rely on, and that's what Silent Voice is building.
 
-- 70% of laryngectomy patients in a small 2026 Vanderbilt study preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
-- About $2B was reportedly paid by Apple for Q.ai, whose patents describe silent speech in headphones or glasses (Engadget, 2026).
-- $499 is the early-bird price for silent-speech glasses from a YC-backed startup expected to ship in early 2027 (Digital Trends, 2026).
+- 70% of laryngectomy patients in a [small 2026 Vanderbilt study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/) preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
+- About $2B was [reportedly paid by Apple](https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html) for Q.ai, whose patents describe silent speech in headphones or glasses.
+- $499 is the early-bird price for silent-speech glasses from a [YC-backed startup](https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence) expected to ship in early 2027.
+
+Our bet is software, running on the cameras people already own. We're building it on a strong foundation, our own silent speech engine, made from the ground up, trained on data we own and held to the standard of someone who can't afford a single wrong word. That's how every phone and laptop already out there can give a voice to anyone who needs one.
 
 ## Proof of concept
 
-In October 2026, four of us from McGill went to San Francisco for Cal Hacks 13.0, the world's largest collegiate hackathon, up against teams from Stanford, MIT and Berkeley. We set out to hold a phone call without making a sound. By the demo, muscle signals and computer vision were reading our teammate Austin's lips, and the person on the other end of the call heard every word in a clone of his own voice. It won 2nd place out of 650+ projects.
+In October 2026, four of us from McGill competed at Cal Hacks 13.0 in San Francisco, the world's largest collegiate hackathon, against teams from Stanford, MIT and Berkeley. We won 2nd place out of 650+ projects.
 
 - [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p)
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
@@ -60,7 +62,7 @@ In October 2026, four of us from McGill went to San Francisco for Cal Hacks 13.0
 
 ## Where we are today
 
-1. In progress: building our own model, made for silent speech from the ground up, on data we own.
+1. In progress: building our silent speech engine, made from the ground up, on data we own.
 2. Up next: clinical pilots with laryngectomy patients alongside speech-language pathologists, to measure word accuracy in real conversations.
 3. After that: early access opens to patients on the waitlist first, and silent dictation follows on the same engine.
 
