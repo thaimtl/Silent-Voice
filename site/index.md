@@ -45,6 +45,7 @@ The world we're building:
 The need is real, and everyone else is betting on new hardware. Silent Voice is betting on software. Every phone and laptop already has a camera that can see your mouth. What's missing is a model that reads lips well enough, and that's what Silent Voice is building.
 
 - 70% of laryngectomy patients in a [small 2026 Vanderbilt study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860178/) preferred a lip-reading phrase app to writing, even though it picked the right phrase only 43% of the time on the first try.
+- 4.8 billion people use the internet on a phone, [according to the GSMA](https://www.gsma.com/somic/). That's the market big tech and startups are racing to reach with silent speech.
 - About $2B was [reportedly paid by Apple](https://engadget.com/big-tech/apple-acquires-qai-for-a-reported-2-billion-190017949.html) for Q.ai, whose patents describe silent speech in headphones or glasses.
 - $499 is the early-bird price for silent-speech glasses from a [YC-backed startup](https://digitaltrends.com/computing/subvocals-glasses-promise-to-let-you-talk-to-your-computer-in-complete-silence) expected to ship in early 2027.
 

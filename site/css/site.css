@@ -219,7 +219,7 @@ h1 .nw { white-space: nowrap; }
 .lane.dimmed .lane-k { color: var(--muted); font-weight: 400; }
 
 /* Evidence */
-.evidence { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.evidence { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .evidence article { display: flex; flex-direction: column; padding: 36px 0 32px; }
 .ev-k { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .evidence strong { font-weight: 400; font-size: clamp(48px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.055em; }
