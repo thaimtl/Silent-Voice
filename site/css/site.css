@@ -369,3 +369,6 @@ h1 .nw { white-space: nowrap; }
 .doc p { margin-top: 14px; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
 .doc a { color: var(--ink); }
 .doc-nav .btn { margin-left: auto; }
+
+.hi { color: var(--accent-text); }
+.card.hl .hi, .poc .hi { color: var(--accent); }
