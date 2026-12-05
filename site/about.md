@@ -8,7 +8,7 @@ Every year, people lose their voice to a laryngectomy, head and neck cancer, a t
 
 ## How it started
 
-Silent Voice began as a 36-hour build by four McGill students at Cal Hacks 13.0 in October 2026, where it placed 2nd overall out of more than 650 projects. On a live phone call, one teammate mouthed his side of the conversation without making a sound, and the person on the other end heard every word in his own voice. That moment turned a weekend project into a company.
+Silent Voice began as a 36-hour build by four McGill students at Cal Hacks 13.0 in San Francisco in October 2026, the world's largest collegiate hackathon, where it won 2nd place out of more than 650 projects, competing against teams from Stanford, MIT and Berkeley. It combined muscle signals with computer vision to turn silent mouth movements into speech in real time, in a clone of the speaker's own voice. That weekend project became a company.
 
 ## Where we are going
 

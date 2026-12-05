@@ -50,12 +50,13 @@ The need is real, and everyone else is betting on new hardware. Silent Voice is 
 
 ## Proof of concept
 
-The first version was built in 36 hours at Cal Hacks 13.0 in October 2026, where it placed 2nd overall of 650+ projects. On a live phone call, a teammate mouthed his side of the conversation without a sound, and the other person heard every word in his own voice.
+The first version was built in 36 hours at Cal Hacks 13.0 in San Francisco in October 2026, the world's largest collegiate hackathon, where it won 2nd place out of 650+ projects against teams from Stanford, MIT and Berkeley. It combined muscle signals with computer vision to turn silent mouth movements into speech in real time, in a clone of the speaker's own voice.
 
 - [Devpost write-up](https://devpost.com/software/silent-voice-s1f74p)
 - [Prototype source on GitHub](https://github.com/thaimtl/Silent-Voice)
 - [CTV News: McGill students' project aims to give cancer patients their voice back](https://www.ctvnews.ca/montreal/article/mcgill-students-project-aims-to-give-cancer-patients-their-voice-back/)
 - [McGill Reporter: Silent Voice captures second place at world's largest collegiate hackathon](https://reporter.mcgill.ca/silent_voice_cal_hacks/)
+- [McGill University on Instagram: featured on McGill's official account](https://www.instagram.com/reel/DgdRv1jKBYW/)
 
 ## Where we are today
 
