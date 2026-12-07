@@ -220,13 +220,11 @@ h1 .nw { white-space: nowrap; }
 .lane.dimmed .lane-k { color: var(--muted); font-weight: 400; }
 
 /* Evidence */
-.evidence { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.evidence { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .evidence article { display: flex; flex-direction: column; padding: 36px 0 32px; }
 .ev-k { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .evidence strong { font-weight: 400; font-size: clamp(48px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.055em; }
 .evidence p { margin: 20px 0 24px; color: var(--ink-2); font-size: 17px; }
-.evidence a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color .2s; }
-.evidence a:hover { text-decoration-color: currentColor; }
 
 /* Proof links */
 .poc-links { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
